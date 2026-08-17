@@ -1,0 +1,14 @@
+<input
+  className="
+    h-14
+    w-full
+    rounded-2xl
+    border
+    border-[#D8D3CB]
+    bg-white
+    px-5
+    outline-none
+    transition
+    focus:border-[#1F5B43]
+  "
+/>

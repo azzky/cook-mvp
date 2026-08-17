@@ -1,0 +1,90 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id       String  @id @default(cuid())
+  email    String  @unique
+  password String
+  name     String?
+  age      Int?
+
+  marketing Boolean @default(false)
+
+  downloads Download[]
+  favorites Favorite[]
+
+  createdAt DateTime @default(now())
+}
+
+model MealPlan {
+  id String @id @default(cuid())
+
+  title String
+  slug  String @unique
+
+  description String?
+
+  color String?
+
+  recipes MealPlanRecipe[]
+
+  pdfUrl String?
+
+  downloads Download[]
+
+  createdAt DateTime @default(now())
+}
+
+model Recipe {
+  id String @id @default(cuid())
+
+  title String
+
+  kcal Int?
+
+  description String?
+
+  recipesInPlans MealPlanRecipe[]
+
+  createdAt DateTime   @default(now())
+  favorites Favorite[]
+}
+
+model MealPlanRecipe {
+  mealPlanId String
+  recipeId   String
+  sortOrder  Int
+
+  mealPlan MealPlan @relation(fields: [mealPlanId], references: [id])
+  recipe   Recipe   @relation(fields: [recipeId], references: [id])
+
+  @@id([mealPlanId, recipeId])
+}
+
+model Download {
+  id String @id @default(cuid())
+
+  userId     String
+  mealPlanId String
+
+  user     User     @relation(fields: [userId], references: [id])
+  mealPlan MealPlan @relation(fields: [mealPlanId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Favorite {
+  userId   String
+  recipeId String
+
+  user   User   @relation(fields: [userId], references: [id])
+  recipe Recipe @relation(fields: [recipeId], references: [id])
+
+  @@id([userId, recipeId])
+}
