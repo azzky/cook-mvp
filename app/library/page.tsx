@@ -1,27 +1,48 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
+import LibraryWaitlistCard from "@/components/LibraryWaitlistCard";
 
 export default async function LibraryPage() {
   const session = await getSession();
 
-  if (!session) {
-    redirect("/register");
-  }
+  const mealPlans = await prisma.mealPlan.findMany({
+    orderBy: { createdAt: "desc" },
+    include: {
+      recipes: {
+        orderBy: { sortOrder: "asc" },
+        include: {
+          recipe: {
+            select: {
+              id: true,
+              title: true,
+              thumbnail: true,
+            },
+          },
+        },
+      },
+    },
+  });
 
-  const [mealPlans, downloads] = await Promise.all([
-    prisma.mealPlan.findMany({
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.download.findMany({
-      where: { userId: session.userId },
-      select: { mealPlanId: true },
-    }),
-  ]);
+  const downloads = session
+    ? await prisma.download.findMany({
+        where: { userId: session.userId },
+        select: { mealPlanId: true },
+      })
+    : [];
 
   const downloadedIds = new Set(downloads.map((d) => d.mealPlanId));
+  const userDownloadCount = downloads.length;
+  const showcasePlans = mealPlans.slice(0, 2);
+  const collageImages = [
+    "/menu-grid-0-0.jpg",
+    "/menu-grid-0-1.jpg",
+    "/menu-grid-1-0.jpg",
+    "/menu-grid-1-1.jpg",
+  ];
 
   async function downloadPlan(formData: FormData) {
     "use server";
@@ -47,63 +68,129 @@ export default async function LibraryPage() {
   }
 
   return (
-    <main className="mx-auto max-w-(--element-wide) px-6 py-12">
-      <h1 className="text-3xl font-serif font-bold text-foreground">
-        Your library
-      </h1>
-
-      {mealPlans.length === 0 ? (
-        <p className="mt-6 text-gray-600">No meal plans available yet.</p>
-      ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {mealPlans.map((plan) => {
-            const isDownloaded = downloadedIds.has(plan.id);
-            console.log(plan);
-
-            return (
-              <div
-                key={plan.id}
-                className="rounded-3xl border border-(--shadow) p-6"
-              >
-                <h2 className="text-xl font-semibold text-foreground">
-                  {plan.title}
-                </h2>
-                {plan.description && (
-                  <p className="mt-2 text-sm text-gray-600">
-                    {plan.description}
-                  </p>
-                )}
-                <Link href={`library/${plan.slug}`}>View plan</Link>
-
-                {isDownloaded ? (
-                  plan.pdfUrl ? (
-                    <Link
-                      href={plan.pdfUrl}
-                      className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-(--green) px-5 font-semibold text-white transition hover:opacity-90"
-                    >
-                      Open PDF
-                    </Link>
-                  ) : (
-                    <p className="mt-4 text-sm font-medium text-(--green)">
-                      Downloaded
-                    </p>
-                  )
-                ) : (
-                  <form action={downloadPlan} className="mt-4">
-                    <input type="hidden" name="mealPlanId" value={plan.id} />
-                    <button
-                      type="submit"
-                      className="h-10 rounded-full bg-(--orange) px-5 font-semibold text-white transition hover:opacity-90"
-                    >
-                      Download
-                    </button>
-                  </form>
-                )}
-              </div>
-            );
-          })}
+    <div className="pb-12 md:pb-16">
+      <section className="mx-auto max-w-(--element-wide) px-4 pt-4 pb-8 md:px-6 md:pt-14 md:pb-14">
+        <div className="mx-auto max-w-82 text-center md:max-w-145">
+          <p className="px-1 py-2 text-xs font-bold uppercase tracking-wide text-(--orange)">Members only</p>
+          <h1 className="font-serif text-[32px] leading-10 font-bold text-foreground md:text-5xl md:leading-[1.08]">Full Library</h1>
+          <p className="mt-2 text-base leading-6 text-(--muted) md:mt-4">
+            Over 30 more menu plans in all categories, exclusively for members.
+          </p>
         </div>
-      )}
-    </main>
+
+        <div className="relative mx-auto mt-6 max-w-190 md:mt-10">
+          <div className="relative left-1/2 flex h-91 w-139.5 -translate-x-1/2 gap-2 md:grid md:h-auto md:w-auto md:translate-x-0 md:grid-cols-4 md:gap-3">
+            <Image src="/library-bg-m.webp" alt="" width={328} height={364} className="md:hidden" />
+            <Image src="/library-bg-d.webp" alt="" width={1480} height={890} className="hidden md:block" />
+          </div>
+
+          <div className="relative z-10 mx-auto -mt-26.25 max-w-82 md:absolute md:inset-x-0 md:top-1/2 md:mt-0 md:max-w-115 md:-translate-y-1/  2 md:px-2">
+            <LibraryWaitlistCard initialEmail={session?.email ?? ""} />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-(--element-wide) overflow-hidden rounded-4xl bg-(--footer) py-8 md:rounded-4xl md:px-6 md:py-12 lg:px-12">
+        <div className="mx-auto max-w-190 px-4 text-center">
+          <h2 className="font-serif text-[44px] leading-10 font-bold text-foreground md:text-5xl md:leading-[1.08]">Choose your 2-dish plan</h2>
+          <p className="mt-2 text-base leading-6 text-(--muted) md:mt-4">
+            Each plan is two dishes built around one shopping list. Register for free to download any plan as a PDF.
+          </p>
+        </div>
+
+        {showcasePlans.length === 0 ? (
+          <p className="mt-10 text-center text-(--muted)">No meal plans available yet.</p>
+        ) : (
+          <div className="mt-6 grid gap-3 px-4 md:mt-10 md:gap-6 md:px-0 lg:grid-cols-2">
+            {showcasePlans.map((plan) => {
+              const isDownloaded = downloadedIds.has(plan.id);
+              const recipePreview = plan.recipes.slice(0, 2);
+
+              return (
+                <article key={plan.id} className="relative rounded-4xl bg-white p-6">
+                  <div className="absolute right-4 top-4 hidden items-center gap-1 rounded-full bg-(--orange) px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white md:inline-flex">
+                    <Image
+                      src={(plan.plan ?? "").toLowerCase().includes("veg") ? "/Leaf.svg" : "/UsersThree.svg"}
+                      alt=""
+                      width={16}
+                      height={16}
+                    />
+                    Label
+                  </div>
+
+                  <div className="pr-0 md:pr-16">
+                    <h3 className="font-serif text-[28px] leading-8 font-bold text-foreground md:text-3xl">{plan.title}</h3>
+                    {plan.description && <p className="mt-2 text-sm leading-5 text-(--muted)">{plan.description}</p>}
+                  </div>
+
+                  <div className="mt-5 border-t border-(--border) pt-4">
+                    <div className="space-y-4">
+                      {recipePreview.length > 0 ? (
+                        recipePreview.map((item) => (
+                          <div key={item.recipe.id} className="flex items-center gap-3">
+                            <div className="relative h-13 w-18 overflow-hidden bg-(--footer)">
+                              {item.recipe.thumbnail ? (
+                                <Image
+                                  src={item.recipe.thumbnail}
+                                  alt={item.recipe.title}
+                                  fill
+                                  className="object-cover"
+                                />
+                              ) : null}
+                            </div>
+                            <p className="text-base font-semibold leading-6 text-foreground">{item.recipe.title}</p>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="text-(--muted)">Recipes will be revealed when this plan opens.</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 space-y-3">
+                    <Link
+                      href={`/library/${plan.slug}`}
+                      className="flex h-12 w-full items-center justify-center rounded-full bg-(--footer) text-sm font-semibold text-(--green) transition hover:opacity-90"
+                    >
+                      Discover menu
+                    </Link>
+
+                    {isDownloaded && plan.pdfUrl ? (
+                      <Link
+                        href={plan.pdfUrl}
+                        className="flex h-12 w-full items-center justify-center rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
+                      >
+                        Open PDF
+                      </Link>
+                    ) : !session ? (
+                      <Link
+                        href="/register"
+                        className="flex h-12 w-full items-center justify-center rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
+                      >
+                        Register &amp; download
+                      </Link>
+                    ) : (
+                      <form action={downloadPlan}>
+                        <input type="hidden" name="mealPlanId" value={plan.id} />
+                        <button
+                          type="submit"
+                          className="h-12 w-full rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
+                        >
+                          {userDownloadCount === 0 ? "Download plan" : "Take a survey & download"}
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        <p className="mt-8 px-4 text-center text-base leading-6 text-(--muted)">
+          Each plan includes: menu plan, grocery list, cooking guide.
+        </p>
+      </section>
+    </div>
   );
 }

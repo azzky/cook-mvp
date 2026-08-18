@@ -1,0 +1,23 @@
+"use client";
+
+export default function Instagram() {
+  return (
+    <section className="mx-auto max-w-5xl rounded-3xl border border-(--border) p-8 text-center md:mt-18">
+        <p className="text-xs font-bold uppercase tracking-wide text-(--green)">
+          Join the community
+        </p>
+        <h2 className="mt-4 text-4xl font-serif font-bold md:text-5xl md:leading-13">
+          Follow us on Instagram
+        </h2>
+        <p className="mt-4 text-(--muted)">
+          New menu plans, cooking tips and inspiration – right in your feed.
+        </p>
+        <button className="mt-8 mx-auto flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-orange-400 via-pink-500 to-purple-600 pl-4 pr-6 font-semibold text-white">
+          <svg width={24} height={24} fill="white" className="inline-block">
+            <use href="#instagram" />
+          </svg>
+          Kochen_mit_system
+        </button>
+    </section>
+  );
+}

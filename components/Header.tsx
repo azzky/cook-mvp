@@ -19,7 +19,7 @@ export default function Header({ data }: { data: { userId: string; email: string
 
   return (
     <header className="sticky top-0 z-50 bg-background">
-      <div className="mx-auto flex h-16 md:h-24 max-w-7xl items-center justify-between px-8">
+      <div className="mx-auto flex h-16 max-w-(--element-wide) items-center justify-between px-4 md:h-24 md:px-8">
         <Logo />
 
         <nav className="hidden items-center gap-8 font-semibold md:flex">
@@ -70,10 +70,10 @@ export default function Header({ data }: { data: { userId: string; email: string
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center text-foreground md:hidden"
+          className="flex h-8 w-8 items-center justify-center rounded-lg bg-(--footer) text-foreground md:hidden"
         >
           {open ? (
-            <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+            <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
               <path
                 d="M6 6l12 12M18 6L6 18"
                 stroke="currentColor"
@@ -82,7 +82,7 @@ export default function Header({ data }: { data: { userId: string; email: string
               />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+            <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
               <path
                 d="M4 7h16M4 12h16M4 17h16"
                 stroke="currentColor"
@@ -95,7 +95,7 @@ export default function Header({ data }: { data: { userId: string; email: string
       </div>
 
       {open && (
-        <div className="px-8 py-6 md:hidden h-[calc(100vh-4rem)] overflow-y-auto flex flex-col justify-between">
+        <div className="h-[calc(100vh-4rem)] overflow-y-auto px-4 py-6 md:hidden flex flex-col justify-between">
           <div>
           {data && (
             <Link

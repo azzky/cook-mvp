@@ -30,6 +30,12 @@ model MealPlan {
 
   description String?
 
+  uptitle String?
+
+  tag String?
+
+  label String?
+
   servings String?
 
   time String?
@@ -95,4 +101,12 @@ model Favorite {
   recipe Recipe @relation(fields: [recipeId], references: [id])
 
   @@id([userId, recipeId])
+}
+
+model LibraryWaitlistEmail {
+  id String @id @default(cuid())
+
+  email String @unique
+
+  createdAt DateTime @default(now())
 }
