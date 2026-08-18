@@ -14,7 +14,7 @@ export default function HomePage() {
             "linear-gradient(180deg, #E2E4E6 0%, #E3E6E8 9.5582%, #E6EAEC 18.79%, #F0F3F4 35.271%, #F4F7F8 64.363%, #EAEEF2 86.148%, #E7EBF0 100%)",
         }}
       >
-        <div className="z-10 flex w-full flex-col items-start gap-1 px-4 py-8 text-left md:max-w-123 md:py-16 md:pl-16">
+        <div className="z-10 flex w-full flex-col items-start gap-1 px-4 pt-8 pb-4 text-left md:max-w-123 md:py-16 md:pl-16">
           <p className="font-lora text-base italic text-[#f26b1f]">
             Homemade meals for everyday life.
           </p>
@@ -31,11 +31,11 @@ export default function HomePage() {
             <b className="font-bold">time on your weekly cooking routine</b>.
           </p>
 
-          <div className="mt-8 flex w-full max-w-sm items-center gap-3">
-            <button className="flex h-12 flex-1 items-center justify-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
+          <div className="mt-8 flex max-md:flex-col w-full max-w-sm items-center gap-3">
+            <button className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
               Get Started
             </button>
-            <button className="flex h-12 flex-1 items-center justify-center rounded-full bg-white px-6 font-semibold text-foreground transition hover:bg-(--footer)">
+            <button className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-white px-6 font-semibold text-foreground transition hover:bg-(--footer)">
               How it works
             </button>
           </div>
