@@ -1,25 +1,12 @@
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
 import { redirect } from "next/navigation";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { getSession } from "@/lib/session";
 import LogoutButton from "@/components/LogoutButton";
 
-const prisma = new PrismaClient();
-
 export default async function Dashboard() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const payload = await getSession();
 
-  if (!token) {
-    redirect("/register");
-  }
-
-  let payload: { userId: string; email: string; name?: string };
-  try {
-    const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-    const { payload: p } = await jwtVerify(token, secret);
-    payload = p as typeof payload;
-  } catch {
+  if (!payload) {
     redirect("/register");
   }
 

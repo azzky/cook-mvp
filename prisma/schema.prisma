@@ -30,7 +30,13 @@ model MealPlan {
 
   description String?
 
-  color String?
+  servings String?
+
+  time String?
+
+  plan String?
+
+  thumbnail String?
 
   recipes MealPlanRecipe[]
 
@@ -49,6 +55,8 @@ model Recipe {
   kcal Int?
 
   description String?
+
+  thumbnail String?
 
   recipesInPlans MealPlanRecipe[]
 
