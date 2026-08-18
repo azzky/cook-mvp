@@ -15,7 +15,7 @@ export default function HowItWorks({ isHomepage }: { isHomepage?: boolean }) {
             How Cook&amp;Eat works
           </h2>
 
-          <div className="grid gap-3 md:grid-cols-4">
+          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-4">
             {[
               {
                 title: "Download a 2-dish menu",
@@ -39,7 +39,7 @@ export default function HowItWorks({ isHomepage }: { isHomepage?: boolean }) {
             ].map((step, index) => (
               <div
                 key={step.title}
-                className="rounded-3xl border border-(--border) bg-white p-4"
+                className="shrink-0 w-[280px] snap-start rounded-3xl border border-(--border) bg-white p-4 md:w-auto"
               >
                 <Image src={`/how-${isHomepage ? '' : 'pdp-'}${index + 1}-2x.jpg`} alt="" width={247} height={186}
                  className="mx-auto mb-4" />
@@ -81,7 +81,7 @@ export default function HowItWorks({ isHomepage }: { isHomepage?: boolean }) {
           </h2>
 
           <Image src="/dish-2x.jpg" alt="" width={618} height={420}
-          className="mx-auto mt-8 rounded-4xl border border-(--shadow)" />
+          className="mx-auto mt-8 w-full h-auto rounded-4xl border border-(--shadow)" />
 
           <div className="mt-16 grid gap-x-8 gap-y-10 text-center grid-cols-2 md:grid-cols-3">
             {[

@@ -2,7 +2,7 @@
 
 export default function Instagram() {
   return (
-    <section className="mx-auto max-w-5xl rounded-3xl border border-(--border) p-8 text-center md:mt-18">
+    <section className="mx-4 max-w-5xl rounded-3xl border border-(--border) p-6 text-center md:mx-auto md:mt-18 md:p-8">
         <p className="text-xs font-bold uppercase tracking-wide text-(--green)">
           Join the community
         </p>

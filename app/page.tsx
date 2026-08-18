@@ -14,7 +14,7 @@ export default function HomePage() {
             "linear-gradient(180deg, #E2E4E6 0%, #E3E6E8 9.5582%, #E6EAEC 18.79%, #F0F3F4 35.271%, #F4F7F8 64.363%, #EAEEF2 86.148%, #E7EBF0 100%)",
         }}
       >
-        <div className="z-10 flex w-full flex-col items-start gap-1 px-6 py-12 text-left md:max-w-123 md:py-16 md:pl-16">
+        <div className="z-10 flex w-full flex-col items-start gap-1 px-4 py-8 text-left md:max-w-123 md:py-16 md:pl-16">
           <p className="font-lora text-base italic text-[#f26b1f]">
             Homemade meals for everyday life.
           </p>
@@ -47,14 +47,14 @@ export default function HomePage() {
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
           priority
-          className="object-cover md:object-contain md:object-right"
+          className="hidden md:block md:object-contain md:object-right"
         />
       </section>
 
       {/* We all know this / Differently */}
       <section className="py-20">
-        <div className="mx-auto grid max-w-(--element-wide) gap-12 px-6 md:grid-cols-2">
-          <div className="md:pr-12 relative before:absolute before:-right-6 before:top-1/2 before:h-[55px] before:w-px before:-translate-y-1/2 before:bg-(--shadow)">
+        <div className="mx-auto grid max-w-(--element-wide) gap-8 px-6 md:gap-12 md:grid-cols-2">
+          <div className="md:pr-12 relative before:absolute before:-right-6 before:top-1/2 before:h-13.75 before:w-px before:-translate-y-1/2 before:bg-(--shadow) max-md:before:hidden">
             <p className="text-xs font-bold uppercase tracking-wide text-(--orange)">
               We all know this
             </p>
@@ -85,7 +85,7 @@ export default function HomePage() {
 
       <HowItWorks isHomepage />
       {/* Choose your 2-dish plan */}
-      <section className="bg-(--footer) rounded-4xl py-20">
+      <section className="bg-(--footer) rounded-4xl py-8 md:py-20">
         <div className="mx-auto max-w-(--element-wide) px-6 text-center">
           <h2 className="text-4xl font-serif font-bold md:text-5xl md:leading-13">
             Choose your 2-dish plan
@@ -95,7 +95,7 @@ export default function HomePage() {
             for free to download any plan as a PDF.
           </p>
 
-          <div className="mt-14 grid gap-8 text-left md:grid-cols-[415px_415px] justify-center">
+          <div className="mt-8 grid gap-3 text-left md:mt-14 md:gap-8 md:grid-cols-[415px_415px] justify-center">
             {[
               {
                 title: "Family Time",
