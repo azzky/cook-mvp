@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
+import type { JWTPayload } from "jose";
 import { Lora, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -36,7 +37,21 @@ export default async function RootLayout({
     try {
       const secret = new TextEncoder().encode(process.env.JWT_SECRET);
       const { payload: p } = await jwtVerify(token, secret);
-      payload = p as typeof payload;
+      const claims = p as JWTPayload & {
+        userId?: unknown;
+        email?: unknown;
+        name?: unknown;
+      };
+
+      if (typeof claims.userId === "string" && typeof claims.email === "string") {
+        payload = {
+          userId: claims.userId,
+          email: claims.email,
+          name: typeof claims.name === "string" ? claims.name : undefined,
+        };
+      } else {
+        payload = null;
+      }
     } catch {
       payload = null;
     }

@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -28,6 +28,10 @@ export default async function LibraryPage({
   ]);
 
   const downloadedIds = new Set(downloads.map((d) => d.mealPlanId));
+
+  if (!mealPlans) {
+    notFound();
+  }
 
   async function downloadPlan(formData: FormData) {
     "use server";

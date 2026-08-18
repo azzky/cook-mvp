@@ -250,7 +250,7 @@ export default function HomePage() {
                 className="rounded-4xl bg-white p-6 relative"
               >
                 <p className="absolute flex gap-1 font-bold text-xs right-4 top-4 text-(--white) bg-(--orange) rounded-full px-3 py-1 uppercase">
-                  <img src={`/${plan.icon}.svg`} alt="" w={16} h={16} />
+                  <img src={`/${plan.icon}.svg`} alt="" width={16} height={16} />
                   label
                 </p>
                 <h3 className="font-serif text-2xl font-bold">{plan.title}</h3>
