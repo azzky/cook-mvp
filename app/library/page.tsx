@@ -37,12 +37,6 @@ export default async function LibraryPage() {
   const downloadedIds = new Set(downloads.map((d) => d.mealPlanId));
   const userDownloadCount = downloads.length;
   const showcasePlans = mealPlans.slice(0, 2);
-  const collageImages = [
-    "/menu-grid-0-0.jpg",
-    "/menu-grid-0-1.jpg",
-    "/menu-grid-1-0.jpg",
-    "/menu-grid-1-1.jpg",
-  ];
 
   async function downloadPlan(formData: FormData) {
     "use server";
@@ -79,12 +73,26 @@ export default async function LibraryPage() {
         </div>
 
         <div className="relative mx-auto mt-6 max-w-190 md:mt-10">
-          <div className="relative left-1/2 flex h-91 w-139.5 -translate-x-1/2 gap-2 md:grid md:h-auto md:w-auto md:translate-x-0 md:grid-cols-4 md:gap-3">
-            <Image src="/library-bg-m.webp" alt="" width={328} height={364} className="md:hidden" />
-            <Image src="/library-bg-d.webp" alt="" width={1480} height={890} className="hidden md:block" />
+          <div className="w-screen -mx-8 md:mx-auto md:w-full">
+            <Image
+              src="/library-bg-m.webp"
+              alt="Library menu preview"
+              width={328}
+              height={364}
+              className="h-auto w-full rounded-4xl object-cover md:hidden"
+              priority
+            />
+            <Image
+              src="/library-bg-d.webp"
+              alt="Library menu preview"
+              width={1480}
+              height={890}
+              className="hidden h-auto w-full rounded-[28px] object-cover md:block"
+              priority
+            />
           </div>
 
-          <div className="relative z-10 mx-auto -mt-26.25 max-w-82 md:absolute md:inset-x-0 md:top-1/2 md:mt-0 md:max-w-115 md:-translate-y-1/  2 md:px-2">
+          <div className="absolute z-10 mx-auto max-w-82 md:inset-x-0 top-1/2 mt-0 md:max-w-115 -translate-y-1/2 md:px-2">
             <LibraryWaitlistCard initialEmail={session?.email ?? ""} />
           </div>
         </div>
