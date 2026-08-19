@@ -3,6 +3,11 @@ import Instagram from "@/components/Instagram,";
 import Image from "next/image";
 import Link from "next/link";
 
+export const metadata = {
+  title: "Cook&Eat - Cook Once, Eat Twice",
+  description: "Download 2-dish menu PDFs with grocery lists and step-by-step cooking instructions. Save time on your weekly cooking routine.",
+};
+
 export default function HomePage() {
   return (
     <>
@@ -32,12 +37,12 @@ export default function HomePage() {
           </p>
 
           <div className="mt-8 flex max-md:flex-col w-full max-w-sm items-center gap-3">
-            <button className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
+            <Link href="/register" className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
               Get Started
-            </button>
-            <button className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-white px-6 font-semibold text-foreground transition hover:bg-(--footer)">
+            </Link>
+            <a href="#how-it-works" className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-white px-6 font-semibold text-foreground transition hover:bg-(--footer)">
               How it works
-            </button>
+            </a>
           </div>
         </div>
 
@@ -83,6 +88,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <div id="how-it-works" className="h-0"></div>
       <HowItWorks isHomepage />
       {/* Choose your 2-dish plan */}
       <section className="bg-(--footer) rounded-4xl py-8 md:py-20">
@@ -102,14 +108,14 @@ export default function HomePage() {
                 description: "Delicious, simple, for the whole family.",
                 dishes: ["Stuffed peppers", "Sweet potato stew"],
                 icon: 'UsersThree',
-                pictures: ['', '']
+                link: '/library/family-time'
               },
               {
                 title: "Veggie",
                 description: "Plant-based, filling and full of flavour.",
                 dishes: ["Kohlrabi soup", "Potato gratin"],
                 icon: 'Leaf',
-                pictures: ['', '']
+                link: '/library/veggie'
               },
             ].map((plan, _i) => (
               <div
@@ -136,12 +142,12 @@ export default function HomePage() {
                 </ul>
 
                 <div className="mt-8 flex flex-col gap-3">
-                  <button className="flex h-12 items-center justify-center rounded-full bg-(--footer) font-semibold text-(--green) transition hover:bg-(--green-soft)">
+                  <Link href={plan.link} className="flex h-12 items-center justify-center rounded-full bg-(--footer) font-semibold text-(--green) transition hover:bg-(--green-soft)">
                     Discover menu
-                  </button>
-                  <button className="flex h-12 items-center justify-center rounded-full bg-(--green) font-semibold text-white transition hover:opacity-90">
+                  </Link>
+                  <Link href="/register" className="flex h-12 items-center justify-center rounded-full bg-(--green) font-semibold text-white transition hover:opacity-90">
                     Register &amp; download
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -175,9 +181,9 @@ export default function HomePage() {
               The person behind{" "}
               <span className="italic text-(--orange)">Cook&amp;Eat</span>
             </h2>
-            <button className="flex h-12 items-center gap-2 rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
+            <Link href="/support" className="flex h-12 items-center gap-2 rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
               Learn more about project →
-            </button>
+            </Link>
           </div>
         </div>
       </section>

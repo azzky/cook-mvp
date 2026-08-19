@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "Terms & Conditions - Cook&Eat",
+  description: "Cook&Eat terms and conditions of service.",
+};
+
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-8 py-16">

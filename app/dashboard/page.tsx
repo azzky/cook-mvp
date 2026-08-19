@@ -3,6 +3,11 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import LogoutButton from "@/components/LogoutButton";
 
+export const metadata = {
+  title: "Dashboard - Cook&Eat",
+  description: "Your Cook&Eat dashboard with account details and download history.",
+};
+
 export default async function Dashboard() {
   const payload = await getSession();
 

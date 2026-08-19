@@ -6,6 +6,11 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import LibraryWaitlistCard from "@/components/LibraryWaitlistCard";
 
+export const metadata = {
+  title: "Recipe Library - Cook&Eat",
+  description: "Browse our collection of 2-dish menu plans. Each plan includes a grocery list and step-by-step cooking instructions.",
+};
+
 export default async function LibraryPage() {
   const session = await getSession();
 

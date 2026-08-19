@@ -22,15 +22,15 @@ export default function Header({ data }: { data: { userId: string; email: string
       <div className="mx-auto flex h-16 max-w-(--element-wide) items-center justify-between px-4 md:h-24 md:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-8 font-semibold md:flex">
+        <nav className="hidden items-center gap-3 font-semibold md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               className={
                 pathname === link.href
-                  ? "text-(--orange)"
-                  : "text-foreground transition hover:text-(--orange)"
+                  ? "text-(--orange) p-2.5"
+                  : "text-foreground transition hover:text-(--orange) p-2.5"
               }
             >
               {link.label}

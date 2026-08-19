@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "Privacy Policy - Cook&Eat",
+  description: "Cook&Eat privacy policy and data protection information.",
+};
+
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-8 py-16">

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 export default function Instagram() {
   return (
@@ -12,12 +13,12 @@ export default function Instagram() {
         <p className="mt-4 text-(--muted)">
           New menu plans, cooking tips and inspiration – right in your feed.
         </p>
-        <button className="mt-8 mx-auto flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-orange-400 via-pink-500 to-purple-600 pl-4 pr-6 font-semibold text-white">
+        <Link href="https://www.instagram.com/kochen_mit_system" className="mt-8 mx-auto flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-orange-400 via-pink-500 to-purple-600 pl-4 pr-6 font-semibold text-white w-fit">
           <svg width={24} height={24} fill="white" className="inline-block">
             <use href="#instagram" />
           </svg>
           Kochen_mit_system
-        </button>
+        </Link>
     </section>
   );
 }

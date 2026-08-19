@@ -8,6 +8,19 @@ import HowItWorks from "@/components/HowItWorks";
 import Instagram from "@/components/Instagram,";
 import ShareButton from "@/components/ShareButton";
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const mealPlan = await prisma.mealPlan.findUnique({
+    where: { slug },
+    select: { title: true },
+  });
+
+  return {
+    title: mealPlan ? `${mealPlan.title} - Cook&Eat` : "Recipe Plan - Cook&Eat",
+    description: mealPlan?.title ? `Download the ${mealPlan.title} 2-dish menu plan with grocery list and cooking instructions.` : "Explore our 2-dish menu plans.",
+  };
+}
+
 export default async function LibraryPage({
   params,
 }: {
