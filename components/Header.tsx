@@ -9,6 +9,7 @@ import LogoutButton from "./LogoutButton";
 
 export default function Header({ data }: { data: { userId: string; email: string; name?: string } | null }) {
   const [open, setOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const pathname = usePathname();
 
   const navLinks = [
@@ -40,13 +41,40 @@ export default function Header({ data }: { data: { userId: string; email: string
 
         <div className="hidden items-center gap-4 md:flex">
           {data ? (
-            <>
-              <Link href="/dashboard" className="text-sm font-medium text-foreground">
-                <Image src="/user.jpg" alt="" width={32} height={32} className="inline-block mr-2" />
-                {data.email}
-              </Link>
-              {/* <LogoutButton /> */}
-            </>
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Open account menu"
+                aria-expanded={accountOpen}
+                onClick={() => setAccountOpen((value) => !value)}
+                className="flex items-center gap-2 text-sm font-medium text-foreground"
+              >
+                <Image src="/user.jpg" alt="" width={32} height={32} className="rounded-full" />
+                <span>{data.email}</span>
+                <svg
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                  className={`h-3 w-3 transition-transform ${accountOpen ? "rotate-180" : ""}`}
+                >
+                  <path d="m2.5 4.5 3.5 3 3.5-3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              {accountOpen && (
+                <div className="absolute right-0 top-[calc(100%+16px)] z-10 w-69.5 rounded-[28px] bg-white p-4 shadow-[0_8px_24px_rgba(18,30,21,0.12)]">
+                  <Link
+                    href="/dashboard"
+                    className="flex items-center gap-2 px-1 pb-4 text-sm font-medium text-foreground"
+                    onClick={() => setAccountOpen(false)}
+                  >
+                    <Image src="/user.jpg" alt="" width={32} height={32} className="rounded-full" />
+                    <span>{data.email}</span>
+                  </Link>
+                  <LogoutButton />
+                </div>
+              )}
+            </div>
           ) : (
             <>
               <Link
