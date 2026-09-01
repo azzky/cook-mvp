@@ -27,7 +27,7 @@ export default function ShareButton({ title }: { title: string }) {
       className="w-full flex items-center justify-center gap-2 h-12 rounded-full bg-(--footer) text-(--green) font-semibold hover:opacity-90 transition-opacity cursor-pointer"
     >
       <Image src="/ShareNetwork.svg" alt="" width={20} height={20} />
-      {copied ? "Link copied!" : "Share with friends"}
+      {copied ? "Link copied!" : "Mit Freunden teilen"}
     </button>
   );
 }

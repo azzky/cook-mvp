@@ -27,7 +27,7 @@
   --font-serif: var(--font-lora);
 }
 
-main {
+main, body, html {
   scroll-behavior: smooth;
 }
 

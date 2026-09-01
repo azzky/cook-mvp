@@ -12,7 +12,7 @@ export default async function Dashboard() {
   const payload = await getSession();
 
   if (!payload) {
-    redirect("/register");
+    redirect("/registrieren");
   }
 
   const user = await prisma.user.findUnique({

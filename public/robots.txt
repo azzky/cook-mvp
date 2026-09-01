@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /registrieren
+Disallow: /anmelden
+
+User-agent: *
+Crawl-delay: 1
+

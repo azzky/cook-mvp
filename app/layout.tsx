@@ -19,8 +19,8 @@ export const nunito = Nunito_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Cook & Eat - Homemade meals for everyday life",
-  description: "Cook & Eat is a web app that provides homemade meal plans with grocery lists and step-by-step picture cooking instructions. Save time on your weekly cooking routine and enjoy delicious, simple meals for the whole family.",
+  title: "Cook & Eat - Hausgemachte Mahlzeiten für den Alltag",
+  description: "Cook & Eat bietet Menüpläne für hausgemachte Mahlzeiten mit Einkaufsliste und bebilderter Schritt-für-Schritt-Kochanleitung.",
 };
 
 export default async function RootLayout({
@@ -58,7 +58,7 @@ export default async function RootLayout({
   }
   return (
     <html
-      lang="en"
+      lang="de"
       className={`${lora.variable} ${nunito.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

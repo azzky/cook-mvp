@@ -10,20 +10,20 @@ export default function Footer() {
             <Logo mobileWidthClass="w-[209px]" desktopWidthClass="md:w-[170px]" />
             <div className="flex flex-col gap-4 px-1 text-sm font-semibold text-foreground md:hidden">
               <Link href="/terms" className="transition hover:text-(--orange)">
-                Terms &amp; Conditions
+                Allgemeine Geschäftsbedingungen
               </Link>
               <Link href="/privacy" className="transition hover:text-(--orange)">
-                Privacy Policy
+                Datenschutzerklärung
               </Link>
             </div>
           </div>
 
           <div className="hidden gap-8 text-sm font-medium text-foreground md:flex">
             <Link href="/terms" className="transition hover:text-(--orange)">
-              Terms &amp; Conditions
+              Allgemeine Geschäftsbedingungen
             </Link>
             <Link href="/privacy" className="transition hover:text-(--orange)">
-              Privacy Policy
+              Datenschutzerklärung
             </Link>
           </div>
         </div>

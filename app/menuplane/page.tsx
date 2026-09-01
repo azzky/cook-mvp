@@ -2,13 +2,34 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import LibraryWaitlistCard from "@/components/LibraryWaitlistCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
-export const metadata = {
-  title: "Recipe Library - Cook&Eat",
-  description: "Browse our collection of 2-dish menu plans. Each plan includes a grocery list and step-by-step cooking instructions.",
+export const metadata: Metadata = {
+  title: "Volle Bibliothek - Über 30 Menüpläne für Mitglieder | Cook&Eat",
+  description:
+    "Bald verfügbar: die Cook&Eat Bibliothek mit über 30 weiteren 2-Gerichte-Menüplänen in allen Kategorien - exklusiv für Mitglieder. Jetzt eintragen und als Erste/r informiert werden.",
+  keywords:
+    "Cook&Eat Bibliothek, Menüpläne Mitglieder, Cook&Eat Warteliste, mehr Rezepte Cook&Eat",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "/bibliothek",
+  },
+  openGraph: {
+    title: "Cook&Eat - Die volle Bibliothek kommt bald",
+    description:
+      "Über 30 weitere Menüpläne in allen Kategorien, exklusiv für Mitglieder. Trag dich jetzt ein und wir informieren dich, sobald es losgeht.",
+  },
+  twitter: {
+    title: "Cook&Eat Bibliothek - bald verfügbar",
+    description: "30+ neue Menüpläne für Mitglieder. Jetzt eintragen, nichts verpassen.",
+  },
 };
 
 export default async function LibraryPage() {
@@ -53,7 +74,7 @@ export default async function LibraryPage() {
 
     const currentSession = await getSession();
     if (!currentSession) {
-      redirect("/register");
+      redirect("/registrieren");
     }
 
     await prisma.download.create({
@@ -63,17 +84,23 @@ export default async function LibraryPage() {
       },
     });
 
-    revalidatePath("/library");
+    revalidatePath("/menuplane");
   }
 
   return (
     <div className="pb-12 md:pb-16">
       <section className="mx-auto max-w-(--element-wide) px-4 pt-4 pb-8 md:px-6 md:pt-14 md:pb-14">
+        <Breadcrumbs
+          items={[
+            { href: "/", label: "Startseite" },
+            { label: "Menüpläne" },
+          ]}
+        />
         <div className="mx-auto max-w-82 text-center md:max-w-145">
-          <p className="px-1 py-2 text-xs font-bold uppercase tracking-wide text-(--orange)">Members only</p>
-          <h1 className="font-serif text-[32px] leading-10 font-bold text-foreground md:text-5xl md:leading-[1.08]">Full Library</h1>
+          <p className="px-1 py-2 text-xs font-bold uppercase tracking-wide text-(--orange)">Nur für Mitglieder</p>
+          <h1 className="font-serif text-[32px] leading-10 font-bold text-foreground md:text-5xl md:leading-[1.08]">Die volle Bibliothek kommt bald</h1>
           <p className="mt-2 text-base leading-6 text-(--muted) md:mt-4">
-            Over 30 more menu plans in all categories, exclusively for members.
+            Über 30 weitere Menüpläne in allen Kategorien, exklusiv für Mitglieder.
           </p>
         </div>
 
@@ -105,14 +132,14 @@ export default async function LibraryPage() {
 
       <section className="mx-auto max-w-(--element-wide) overflow-hidden rounded-4xl bg-(--footer) py-8 md:rounded-4xl md:px-6 md:py-12 lg:px-12">
         <div className="mx-auto max-w-190 px-4 text-center">
-          <h2 className="font-serif text-[44px] leading-10 font-bold text-foreground md:text-5xl md:leading-[1.08]">Choose your 2-dish plan</h2>
+          <h2 className="font-serif text-[44px] leading-10 font-bold text-foreground md:text-5xl md:leading-[1.08]">Wähle deinen 2-Gerichte-Plan</h2>
           <p className="mt-2 text-base leading-6 text-(--muted) md:mt-4">
-            Each plan is two dishes built around one shopping list. Register for free to download any plan as a PDF.
+            Jeder Plan besteht aus zwei Gerichten mit einer gemeinsamen Einkaufsliste. Registriere dich kostenlos, um jeden Plan als PDF herunterzuladen.
           </p>
         </div>
 
         {showcasePlans.length === 0 ? (
-          <p className="mt-10 text-center text-(--muted)">No meal plans available yet.</p>
+          <p className="mt-10 text-center text-(--muted)">Noch keine Essenspläne verfügbar.</p>
         ) : (
           <div className="mt-6 grid gap-3 px-4 md:mt-10 md:gap-6 md:px-0 lg:grid-cols-2">
             {showcasePlans.map((plan) => {
@@ -155,17 +182,17 @@ export default async function LibraryPage() {
                           </div>
                         ))
                       ) : (
-                        <p className="text-(--muted)">Recipes will be revealed when this plan opens.</p>
+                        <p className="text-(--muted)">Rezepte werden veröffentlicht, sobald dieser Plan verfügbar ist.</p>
                       )}
                     </div>
                   </div>
 
                   <div className="mt-6 space-y-3">
                     <Link
-                      href={`/library/${plan.slug}`}
+                      href={`/bibliothek/${plan.slug}`}
                       className="flex h-12 w-full items-center justify-center rounded-full bg-(--footer) text-sm font-semibold text-(--green) transition hover:opacity-90"
                     >
-                      Discover menu
+                      Menü entdecken
                     </Link>
 
                     {isDownloaded && plan.pdfUrl ? (
@@ -173,14 +200,14 @@ export default async function LibraryPage() {
                         href={plan.pdfUrl}
                         className="flex h-12 w-full items-center justify-center rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
                       >
-                        Open PDF
+                        PDF öffnen
                       </Link>
                     ) : !session ? (
                       <Link
-                        href="/register"
+                        href="/registrieren"
                         className="flex h-12 w-full items-center justify-center rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
                       >
-                        Register &amp; download
+                        Registrieren &amp; herunterladen
                       </Link>
                     ) : (
                       <form action={downloadPlan}>
@@ -189,7 +216,7 @@ export default async function LibraryPage() {
                           type="submit"
                           className="h-12 w-full rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
                         >
-                          {userDownloadCount === 0 ? "Download plan" : "Take a survey & download"}
+                          {userDownloadCount === 0 ? "Plan herunterladen" : "Umfrage ausfüllen & herunterladen"}
                         </button>
                       </form>
                     )}
@@ -201,7 +228,7 @@ export default async function LibraryPage() {
         )}
 
         <p className="mt-8 px-4 text-center text-base leading-6 text-(--muted)">
-          Each plan includes: menu plan, grocery list, cooking guide.
+          Jeder Plan enthält: Menüplan, Einkaufsliste, Kochanleitung.
         </p>
       </section>
     </div>

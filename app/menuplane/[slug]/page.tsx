@@ -7,6 +7,7 @@ import { getSession } from "@/lib/session";
 import HowItWorks from "@/components/HowItWorks";
 import Instagram from "@/components/Instagram,";
 import ShareButton from "@/components/ShareButton";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -65,7 +66,7 @@ export default async function LibraryPage({
 
     const currentSession = await getSession();
     if (!currentSession) {
-      redirect("/register");
+      redirect("/registrieren");
     }
 
     await prisma.download.create({
@@ -75,22 +76,20 @@ export default async function LibraryPage({
       },
     });
 
-    revalidatePath(`/library/${slug}`);
+    revalidatePath(`/bibliothek/${slug}`);
   }
 
   return (
     <main>
       {/* Hero section */}
       <div className="mx-auto max-w-(--element-wide) px-6 pt-6 pb-16">
-        {/* Back link */}
-        <Link
-          href="/library"
-          className="mb-8 inline-flex items-center gap-2 font-semibold text-(--muted) hover:text-(--green) transition-colors"
-        >
-          <Image src="/ArrowLeft.svg" alt="" width={20} height={20} />
-          Back to meal plans
-        </Link>
-
+      <Breadcrumbs
+        items={[
+          { href: "/", label: "Startseite" },
+          { href: "/bibliothek", label: "Menüpläne" },
+          { label: mealPlans.title },
+        ]}
+      />
         {/* Two-column layout */}
         <div className="flex flex-col gap-8 lg:flex-row lg:gap-12 lg:items-start">
           {/* Left: plan preview image */}
@@ -118,7 +117,7 @@ export default async function LibraryPage({
               )}
               {planDownloadCount >= 0 && (
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[rgba(253,126,0,0.1)] text-(--orange) text-xs font-bold uppercase tracking-wide">
-                  {planDownloadCount.toLocaleString()} downloads
+                  {planDownloadCount.toLocaleString()} Downloads
                 </span>
               )}
             </div>
@@ -146,8 +145,8 @@ export default async function LibraryPage({
                     <Image src="/ForkKnife.svg" alt="" width={20} height={20} />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm text-(--muted)">Servings</span>
-                    <span className="text-base text-foreground">{mealPlans.servings}</span>
+                    <span className="text-sm text-(--muted)">Portionen</span>
+                    <span className="text-base text-foreground">{mealPlans.servings} pro Gericht</span>
                   </div>
                 </div>
               )}
@@ -157,8 +156,8 @@ export default async function LibraryPage({
                     <Image src="/ChefHatGrey.svg" alt="" width={20} height={20} />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm text-(--muted)">Total cooking time</span>
-                    <span className="text-base text-foreground">{mealPlans.time}</span>
+                    <span className="text-sm text-(--muted)">Gesamte Kochzeit</span>
+                    <span className="text-base text-foreground">ca. {mealPlans.time} Min.</span>
                   </div>
                 </div>
               )}
@@ -167,8 +166,8 @@ export default async function LibraryPage({
                   <Image src="/CalendarDots.svg" alt="" width={20} height={20} />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm text-(--muted)">Plan ahead</span>
-                  <span className="text-base text-foreground">Cook once – eat for 2 days</span>
+                  <span className="text-sm text-(--muted)">Vorausplanung</span>
+                  <span className="text-base text-foreground">Einmal kochen – 2 Tage essen</span>
                 </div>
               </div>
             </div>
@@ -179,11 +178,11 @@ export default async function LibraryPage({
               {!session ? (
                 /* Guest: redirect to register */
                 <Link
-                  href="/register"
+                  href="/registrieren"
                   className="flex items-center justify-center gap-2 h-12 rounded-full bg-(--green) text-white font-semibold hover:opacity-90 transition-opacity"
                 >
                   <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                  Login or Register
+                  Anmelden oder Registrieren
                 </Link>
               ) : hasDownloaded && mealPlans.pdfUrl ? (
                 /* Already downloaded this plan: view PDF */
@@ -194,7 +193,7 @@ export default async function LibraryPage({
                   className="flex items-center justify-center gap-2 h-12 rounded-full bg-(--green) text-white font-semibold hover:opacity-90 transition-opacity"
                 >
                   <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                  View PDF
+                  PDF ansehen
                 </a>
               ) : userDownloadCount === 0 ? (
                 /* Logged in, first-ever download: direct download */
@@ -205,7 +204,7 @@ export default async function LibraryPage({
                     className="w-full flex items-center justify-center gap-2 h-12 rounded-full bg-(--orange) text-white font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                    Download plan
+                    Plan herunterladen
                   </button>
                 </form>
               ) : (
@@ -217,7 +216,7 @@ export default async function LibraryPage({
                     className="w-full flex items-center justify-center gap-2 h-12 rounded-full bg-(--orange) text-white font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                    Take a survey &amp; download
+                    Umfrage ausfüllen &amp; herunterladen
                   </button>
                 </form>
               )}
@@ -227,7 +226,7 @@ export default async function LibraryPage({
 
               {!session && (
                 <p className="text-center text-sm text-(--muted)">
-                  Create a free account and the PDF unlocks instantly
+                  Erstelle ein kostenloses Konto und das PDF wird sofort freigeschaltet
                 </p>
               )}
             </div>

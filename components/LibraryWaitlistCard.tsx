@@ -35,7 +35,7 @@ export default function LibraryWaitlistCard({
     async function checkExistingEmail() {
       try {
         const response = await fetch(
-          `/api/library-waitlist?email=${encodeURIComponent(normalized)}`,
+          `/api/menuplane-waitlist?email=${encodeURIComponent(normalized)}`,
           { method: "GET" }
         );
 
@@ -71,7 +71,7 @@ export default function LibraryWaitlistCard({
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/library-waitlist", {
+      const response = await fetch("/api/menuplane-waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: trimmedEmail }),
@@ -105,10 +105,10 @@ export default function LibraryWaitlistCard({
         <div className="flex flex-col items-center gap-6 text-center">
           <Image src="/SealCheck.svg" alt="Success" width={64} height={64} />
           <div className="space-y-2">
-            <h3 className="font-serif text-[28px] leading-8 font-bold text-foreground sm:text-[32px]">Thank you!</h3>
+            <h3 className="font-serif text-[28px] leading-8 font-bold text-foreground sm:text-[32px]">Danke!</h3>
             <p className="text-sm leading-5 text-(--muted) sm:text-base sm:leading-6">
-              We&apos;ll email you at <span className="font-bold text-foreground">{result.email}</span> as soon as
-              the Full Library opens.
+              Wir werden dir eine E-Mail an <span className="font-bold text-foreground">{result.email}</span> senden, sobald
+              die vollständige Bibliothek verfügbar ist.
             </p>
           </div>
         </div>
@@ -123,9 +123,9 @@ export default function LibraryWaitlistCard({
     >
       <div className="space-y-5">
         <div className="space-y-2.25 text-center">
-          <h3 className="font-serif text-[18px] font-bold leading-5 text-foreground sm:text-[22px] sm:leading-6">Get notified when it opens</h3>
+          <h3 className="font-serif text-[18px] font-bold leading-5 text-foreground sm:text-[22px] sm:leading-6">Benachrichtigt werden, wenn sie verfügbar ist</h3>
           <p className="text-sm leading-5 text-(--muted)">
-            Leave your e-mail and we&apos;ll let you know the moment the full library is available.
+            Hinterlasse deine E-Mail und wir informieren dich, sobald die vollständige Bibliothek verfügbar ist.
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export default function LibraryWaitlistCard({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder="Gib deine E-Mail ein"
               className="h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-[#97a39b]"
               aria-label="Email"
               autoComplete="email"
@@ -148,13 +148,13 @@ export default function LibraryWaitlistCard({
             disabled={isLoading}
             className="h-12 w-full rounded-full bg-(--orange) text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isLoading ? "Sending..." : "Notify me"}
+            {isLoading ? "Senden..." : "Benachrichtige mich"}
           </button>
 
           <p className="text-center text-xs leading-4 text-[#586a5e]">
-            We&apos;ll only use your e-mail to notify you about the library. See our{" "}
+            Wir verwenden deine E-Mail nur, um dich über die Bibliothek zu benachrichtigen. Siehe unsere{" "}
             <a href="/privacy" className="font-medium text-(--green)">
-              Privacy Policy
+              Datenschutzrichtlinie
             </a>
             .
           </p>

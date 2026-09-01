@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FloatingLabelInput from "./FloatingLabelInput";
 import Dropdown from "./Dropdown";
 import Checkbox from "./Checkbox";
@@ -37,28 +38,28 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
     const newErrors: RegisterErrors = {};
 
     if (!age.trim()) {
-      newErrors.age = "Age is required";
+      newErrors.age = "Alter ist erforderlich";
     } else {
       const ageNum = Number(age);
       if (!Number.isInteger(ageNum) || ageNum < 16 || ageNum > 120) {
-        newErrors.age = "Enter an age between 16 and 120";
+        newErrors.age = "Gib ein Alter zwischen 16 und 120 ein";
       }
     }
 
     if (!email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = "-Mail-Adresse ist erforderlich";
     } else if (!EMAIL_REGEX.test(email.trim())) {
-      newErrors.email = "Enter a valid email address";
+      newErrors.email = "Gib eine gültige E-Mail-Adresse ein";
     }
 
     if (!password) {
-      newErrors.password = "Password is required";
+      newErrors.password = "Passwort ist erforderlich";
     } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
+      newErrors.password = "Das Passwort muss mindestens 6 Zeichen lang sein";
     }
 
     if (!agree) {
-      newErrors.agree = "You must agree to the Privacy Policy";
+      newErrors.agree = "Du musst der Datenschutzerklärung zustimmen";
     }
 
     return newErrors;
@@ -68,13 +69,13 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
     const newErrors: LoginErrors = {};
 
     if (!email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = "-Mail-Adresse ist erforderlich";
     } else if (!EMAIL_REGEX.test(email.trim())) {
-      newErrors.email = "Enter a valid email address";
+      newErrors.email = "Gib eine gültige E-Mail-Adresse ein";
     }
 
     if (!password) {
-      newErrors.password = "Password is required";
+      newErrors.password = "Passwort ist erforderlich";
     }
 
     return newErrors;
@@ -87,7 +88,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
     setRegisterErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
-    const res = await fetch("/api/register", {
+    const res = await fetch("/api/registrieren", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, age, email, password, marketing }),
@@ -99,7 +100,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
       const data = await res.json();
       setRegisterErrors((prev) => ({
         ...prev,
-        form: data.error ?? "Registration failed",
+        form: data.error ?? "Registrierung fehlgeschlagen",
       }));
     }
   }
@@ -118,12 +119,12 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
     });
 
     if (res.ok) {
-      location.href = "/library";
+      location.href = "/menuplane";
     } else {
       const data = await res.json();
       setLoginErrors((prev) => ({
         ...prev,
-        form: data.error ?? "Login failed",
+        form: data.error ?? "Anmeldung fehlgeschlagen",
       }));
     }
   }
@@ -133,18 +134,18 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
       <Image src="/SealCheck.svg" alt="" width={80} height={80} />
       <div className="flex flex-col gap-2">
         <h2 className="font-serif text-2xl font-bold leading-8 text-[#121E15]">
-          Your free account is ready!
+          Dein kostenloses Konto ist bereit!
         </h2>
         <p className="text-sm leading-5 text-[#586A5E]">
-          Confirmation has been sent to your email.
+          Die Bestätigung wurde an deine E-Mail-Adresse gesendet.
         </p>
       </div>
-      <a
-        href="/library"
+      <Link
+        href="/menuplane"
         className="flex h-12 w-full items-center justify-center rounded-full bg-[#FD7E00] font-semibold text-white transition hover:opacity-90"
       >
-        Browse more meal plans
-      </a>
+        Weitere Menüpläne entdecken
+      </Link>
     </div>
   ) : (
     <div className="grid w-full max-w-110 items-center gap-6 rounded-4xl border border-[#E1EAE3] bg-white p-5 md:p-8 text-center">
@@ -157,7 +158,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
           }`}
           onClick={() => setActiveTab("register")}
         >
-          Create account
+          Konto erstellen
         </button>
 
         <button
@@ -168,30 +169,30 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
           }`}
           onClick={() => setActiveTab("login")}
         >
-          Log in
+          Anmelden
         </button>
       </div>
 
       {activeTab === "register" ? (
         <>
           <div className="flex flex-col gap-2 px-1">
-            <h2 className="font-serif text-2xl font-bold leading-8 text-[#121E15]">
-              Create your free account
-            </h2>
+            <h1 className="font-serif text-2xl font-bold leading-8 text-[#121E15]">
+              Cook&amp;Eat – Jetzt registrieren
+            </h1>
             <p className="text-sm leading-5 text-[#586A5E]">
-              Register once and download any meal plan PDF — free.
+              Ein kostenloses Konto, ein Klick – und dein Menüplan ist als PDF startklar.
             </p>
           </div>
 
           <form onSubmit={submit} noValidate className="flex flex-col gap-3">
             <FloatingLabelInput
-              label="Your Name (optional)"
+              label="Dein Name (optional)"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
 
             <Dropdown
-              label="Your age"
+              label="Dein Alter"
               value={age}
               min={16}
               max={120}
@@ -206,7 +207,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
 
             <FloatingLabelInput
               type="email"
-              label="Your email"
+              label="Deine E-Mail-Adresse"
               value={email}
               error={registerErrors.email}
               onChange={(e) => {
@@ -220,7 +221,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
             <div className="flex flex-col gap-1">
               <FloatingLabelInput
                 type={showPassword ? "text" : "password"}
-                label="Password"
+                label="Passwort"
                 value={password}
                 error={registerErrors.password}
                 onChange={(e) => {
@@ -240,7 +241,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
                 }
               />
               {!registerErrors.password && (
-                <p className="px-1 text-xs text-[#97A39B]">At least 6 characters</p>
+                <p className="px-1 text-xs text-[#97A39B]">Mindestens 6 Zeichen</p>
               )}
             </div>
 
@@ -254,16 +255,15 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
                 }
               }}
             >
-              I agree to the processing of my data in line with the{" "}
+              Ich stimme der Verarbeitung meiner Daten gemäß der {" "}
               <a href="#" className="text-[#1D83E8]">
-                Privacy Policy
+                Datenschutzerklärung zu
               </a>
               <span className="text-[#C0392B]">*</span>
             </Checkbox>
 
             <Checkbox checked={marketing} onChange={setMarketing}>
-              I&apos;d like to receive new menu plans, cooking tips and offers by
-              email. (optional — unsubscribe anytime)
+              Ich möchte neue Menüpläne, Kochtipps und Angebote per E-Mail erhalten. (optional — jederzeit abbestellbar)
             </Checkbox>
 
             {registerErrors.form && (
@@ -275,10 +275,10 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
                 type="submit"
                 className="h-12 w-full rounded-full bg-[#FD7E00] font-semibold text-white transition hover:opacity-90"
               >
-                Create account &amp; download
+                Konto erstellen &amp; herunterladen
               </button>
               <p className="text-center text-xs text-[#586A5E]">
-                Free forever, no payment required
+                Für immer kostenlos, keine Zahlung erforderlich
               </p>
             </div>
           </form>
@@ -287,17 +287,17 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
         <>
           <div className="flex flex-col gap-2 px-1">
             <h2 className="font-serif text-2xl font-bold leading-8 text-[#121E15]">
-              Welcome back
+              Willkommen zurück
             </h2>
             <p className="text-sm leading-5 text-[#586A5E]">
-              Log in to access your saved meal plans.
+              Melde dich an, um deine Menüplan-PDFs herunterzuladen.
             </p>
           </div>
 
           <form onSubmit={login} noValidate className="flex flex-col gap-3">
             <FloatingLabelInput
               type="email"
-              label="Your email"
+              label="E-Mail-Adresse"
               value={email}
               error={loginErrors.email}
               onChange={(e) => {
@@ -310,7 +310,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
 
             <FloatingLabelInput
               type={showPassword ? "text" : "password"}
-              label="Password"
+              label="Passwort"
               value={password}
               error={loginErrors.password}
               onChange={(e) => {
@@ -338,7 +338,7 @@ export default function AuthTabs({ isSuccess, setIsSuccess }: { isSuccess: boole
               type="submit"
               className="mt-1 h-12 w-full rounded-full bg-[#FD7E00] font-semibold text-white transition hover:opacity-90"
             >
-              Log in
+              Anmelden
             </button>
           </form>
         </>

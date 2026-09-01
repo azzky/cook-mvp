@@ -1,11 +1,25 @@
 import HowItWorks from "@/components/HowItWorks";
 import Instagram from "@/components/Instagram,";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Cook&Eat - Cook Once, Eat Twice",
-  description: "Download 2-dish menu PDFs with grocery lists and step-by-step cooking instructions. Save time on your weekly cooking routine.",
+export const metadata: Metadata = {
+  title: "Cook&Eat – Dein 2-Gerichte-Menüplan zum Ausdrucken",
+  description:
+    "Einmal kochen, zweimal genießen: Lade dir einen 2-Gerichte-Menüplan als PDF herunter – inklusive Einkaufsliste und bebilderter Kochanleitung. Spare Zeit im Alltag.",
+  keywords:
+    "Wochenplan Kochen, Menüplan PDF, Einkaufsliste, Meal Prep, Kochplan Familie",
+  openGraph: {
+    title: "Cook&Eat – Kochen einmal. Zweimal genießen.",
+    description:
+      "Homemade Meals ohne täglichen Kochstress: ein Kochtermin, zwei fertige Gerichte – mit fertiger Einkaufsliste und Schritt-für-Schritt-Anleitung.",
+  },
+  twitter: {
+    title: "Cook&Eat – Einmal kochen, zweimal genießen",
+    description:
+      "Lade dir deinen 2-Gerichte-Menüplan herunter: Einkaufsliste inklusive, Kochanleitung mit Bildern, in einem Kochtermin erledigt.",
+  },
 };
 
 export default function HomePage() {
@@ -21,34 +35,34 @@ export default function HomePage() {
       >
         <div className="z-10 flex w-full flex-col items-start gap-1 px-4 pt-8 pb-4 text-left md:max-w-123 md:py-16 md:pl-16">
           <p className="font-lora text-base italic text-[#f26b1f]">
-            Homemade meals for everyday life.
+            Hausgemachte Mahlzeiten für den Alltag.
           </p>
 
           <h1 className="mt-2 font-serif text-6xl font-bold leading-none md:text-[72px] md:leading-18">
-            Cook once.
+            Einmal kochen.
             <br />
-            Eat twice.
+            Zweimal essen.
           </h1>
 
           <p className="mt-8 max-w-md text-base text-foreground">
-            Download a 2-dish menu PDF with grocery list and step-by-step
-            picture cooking instructions — and save{" "}
-            <b className="font-bold">time on your weekly cooking routine</b>.
+            Lade ein PDF mit einem 2-Gerichte-Menü, Einkaufsliste und
+            bebilderter Schritt-für-Schritt-Kochanleitung herunter — und spare{" "}
+            <b className="font-bold">Zeit bei deiner wöchentlichen Kochroutine</b>.
           </p>
 
           <div className="mt-8 flex max-md:flex-col w-full max-w-sm items-center gap-3">
-            <Link href="/register" className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
-              Get Started
-            </Link>
+            <a href="#choose-your-plan" className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
+              Jetzt starten
+            </a>
             <a href="#how-it-works" className="max-md:w-full flex h-12 md:flex-1 items-center justify-center rounded-full bg-white px-6 font-semibold text-foreground transition hover:bg-(--footer)">
-              How it works
+              So funktioniert&apos;s
             </a>
           </div>
         </div>
 
         <Image
           src="/hero.jpg"
-          alt="Hero image"
+          alt="Zwei Hände halten je eine Pfanne mit einem fertig gekochten Gericht"
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
           priority
@@ -61,28 +75,28 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-(--element-wide) gap-8 px-6 md:gap-12 md:grid-cols-2">
           <div className="md:pr-12 relative before:absolute before:-right-6 before:top-1/2 before:h-13.75 before:w-px before:-translate-y-1/2 before:bg-(--shadow) max-md:before:hidden">
             <p className="text-xs font-bold uppercase tracking-wide text-(--orange)">
-              We all know this
+              Das kennen wir alle
             </p>
             <h2 className="mt-4 text-4xl font-serif font-bold leading-tight md:text-5xl md:leading-13">
-              Every evening — the same question: What should I cook today?
+              Jeden Abend dieselbe Frage: Was koche ich heute?
             </h2>
             <p className="mt-6 text-(--muted)">
-              You&apos;re tired. The fridge is half full. You don&apos;t know
-              if the ingredients go together. So it&apos;s pasta again — or
-              takeout.
+              Du bist müde. Der Kühlschrank ist halb voll. Du weißt nicht, ob
+              die Zutaten zusammenpassen. Also gibt&apos;s wieder Pasta — oder
+              Lieferservice.
             </p>
           </div>
           <div className="md:pl-12">
             <h2 className="text-4xl font-serif font-bold md:text-5xl md:leading-13">
-              Cook&amp;Eat does it{" "}
-              <span className="italic text-(--green)">differently.</span>
+              Cook&amp;Eat macht es{" "}
+              <span className="italic text-(--green)">anders.</span>
             </h2>
             <p className="mt-6 text-(--muted)">
-              We make your week more predictable, so you don&apos;t have to
-              rely on fast food or food delivery when life gets busy —
-              compromising on your health and budget.</p>
-            <Link href="/library" className="mt-8 flex h-12 items-center justify-center gap-2 rounded-full bg-(--footer) px-6 font-semibold text-(--green) transition hover:bg-(--green-soft)">
-              Discover menus <span aria-hidden>→</span>
+              Wir machen deine Woche planbarer, damit du in stressigen Zeiten
+              nicht auf Fast Food oder Lieferdienste angewiesen bist — zulasten
+              deiner Gesundheit und deines Budgets.</p>
+            <Link href="/bibliothek" className="mt-8 flex h-12 items-center justify-center gap-2 rounded-full bg-(--footer) px-6 font-semibold text-(--green) transition hover:bg-(--green-soft)">
+              Menüs entdecken <span aria-hidden>→</span>
             </Link>
           </div>
         </div>
@@ -91,31 +105,38 @@ export default function HomePage() {
       <div id="how-it-works" className="h-0"></div>
       <HowItWorks isHomepage />
       {/* Choose your 2-dish plan */}
-      <section className="bg-(--footer) rounded-4xl py-8 md:py-20">
+      <section className="bg-(--footer) rounded-4xl py-8 md:py-20" id="choose-your-plan">
         <div className="mx-auto max-w-(--element-wide) px-6 text-center">
           <h2 className="text-4xl font-serif font-bold md:text-5xl md:leading-13">
-            Choose your 2-dish plan
+            Wähle deinen 2-Gerichte-Plan
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-(--muted)">
-            Each plan is two dishes built around one shopping list. Register
-            for free to download any plan as a PDF.
+            Jeder Plan besteht aus zwei Gerichten mit einer gemeinsamen
+            Einkaufsliste. Registriere dich kostenlos, um jeden Plan als PDF
+            herunterzuladen.
           </p>
 
           <div className="mt-8 grid gap-3 text-left md:mt-14 md:gap-8 md:grid-cols-[415px_415px] justify-center">
             {[
               {
-                title: "Family Time",
-                description: "Delicious, simple, for the whole family.",
-                dishes: ["Stuffed peppers", "Sweet potato stew"],
+                title: "Familienzeit",
+                description: "Lecker, einfach, für die ganze Familie.",
+                dishes: [
+                  { name: "Gefüllte Paprika" },
+                  { name: "Süßkartoffel-Eintopf" },
+                ],
                 icon: 'UsersThree',
-                link: '/library/family-time'
+                link: '/menuplane/family-time'
               },
               {
                 title: "Veggie",
-                description: "Plant-based, filling and full of flavour.",
-                dishes: ["Kohlrabi soup", "Potato gratin"],
+                description: "Pflanzlich, sättigend und voller Geschmack.",
+                dishes: [
+                  { name: "Kohlrabisuppe" },
+                  { name: "Kartoffelgratin" },
+                ],
                 icon: 'Leaf',
-                link: '/library/veggie'
+                link: '/menuplane/veggie'
               },
             ].map((plan, _i) => (
               <div
@@ -134,19 +155,19 @@ export default function HomePage() {
 
                 <ul className="mt-6 space-y-4">
                   {plan.dishes.map((dish, _j) => (
-                    <li key={dish} className="flex items-center gap-3">
-                      <Image src={`/menu-grid-${_i}-${_j}.jpg`} alt="" width={72} height={52} />
-                      <span className="text-lg font-semibold">{dish}</span>
+                    <li key={dish.name} className="flex items-center gap-3">
+                      <Image src={`/menu-grid-${_i}-${_j}.jpg`} alt={dish.name} width={72} height={52} />
+                      <span className="text-lg font-semibold">{dish.name}</span>
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-8 flex flex-col gap-3">
                   <Link href={plan.link} className="flex h-12 items-center justify-center rounded-full bg-(--footer) font-semibold text-(--green) transition hover:bg-(--green-soft)">
-                    Discover menu
+                    Menü entdecken
                   </Link>
-                  <Link href="/register" className="flex h-12 items-center justify-center rounded-full bg-(--green) font-semibold text-white transition hover:opacity-90">
-                    Register &amp; download
+                  <Link href="/registrieren" className="flex h-12 items-center justify-center rounded-full bg-(--green) font-semibold text-white transition hover:opacity-90">
+                    Registrieren &amp; herunterladen
                   </Link>
                 </div>
               </div>
@@ -154,7 +175,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-10 text-sm text-(--muted)">
-            Each plan includes: menu plan, grocery list, cooking guide.
+            Jeder Plan enthält: Menüplan, Einkaufsliste, Kochanleitung.
           </p>
         </div>
       </section>
@@ -166,9 +187,9 @@ export default function HomePage() {
         <div className="grid gap-3 md:grid-cols-2">
           <div className="flex flex-col justify-between rounded-3xl bg-(--green) p-8 text-white md:h-80">
             <p className="font-serif text-2xl font-bold leading-8">
-              &ldquo;Homemade meals aren&apos;t just comforting — research
-              suggests they&apos;re associated with healthier eating habits
-              and lower calorie intake.&rdquo;
+              &ldquo;Hausgemachte Mahlzeiten sind nicht nur wohltuend — Studien
+              deuten darauf hin, dass sie mit gesünderen Essgewohnheiten und
+              einer geringeren Kalorienaufnahme verbunden sind.&rdquo;
             </p>
             <p className="mt-8 text-base text-white/90">
               Johns Hopkins University, 2015
@@ -176,13 +197,13 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col items-end justify-between rounded-3xl bg-(--footer) p-8 text-right md:h-80 relative overflow-hidden">
-            <Image src="/owner-1x.png" alt="" width={267} height={320} className="absolute left-0 top-0 bottom-0" />
+            <Image src="/owner-1x.png" alt="Porträtfoto der Person hinter Cook&Eat" width={267} height={320} className="absolute left-0 top-0 bottom-0" />
             <h2 className="font-serif text-2xl font-bold leading-8">
-              The person behind{" "}
+              Die Person hinter{" "}
               <span className="italic text-(--orange)">Cook&amp;Eat</span>
             </h2>
             <Link href="/support" className="flex h-12 items-center gap-2 rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90">
-              Learn more about project →
+              Mehr über das Projekt erfahren →
             </Link>
           </div>
         </div>

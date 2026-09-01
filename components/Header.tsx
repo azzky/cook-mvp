@@ -13,8 +13,8 @@ export default function Header({ data }: { data: { userId: string; email: string
   const pathname = usePathname();
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/library", label: "Library" },
+    { href: "/", label: "Startseite" },
+    { href: "/bibliothek", label: "Bibliothek" },
     { href: "/support", label: "Support" },
   ];
 
@@ -78,16 +78,16 @@ export default function Header({ data }: { data: { userId: string; email: string
           ) : (
             <>
               <Link
-                href="/register"
+                href="/registrieren"
                 className="flex h-12 items-center rounded-full bg-(--footer) px-6 font-semibold text-(--green) transition"
               >
-                Login
+                Anmelden
               </Link>
               <Link
-                href="/register"
+                href="/registrieren"
                 className="flex h-12 items-center rounded-full bg-(--orange) px-6 font-semibold text-white transition hover:opacity-90"
               >
-                Get Started
+                Registrieren
               </Link>
             </>
           )}
@@ -160,18 +160,18 @@ export default function Header({ data }: { data: { userId: string; email: string
             ) : (
               <>
                 <Link
-                  href="/register"
+                  href="/registrieren"
                   className="flex w-1/2 h-12 items-center justify-center rounded-full bg-(--footer) px-6 text-center font-semibold text-(--green) transition"
                   onClick={() => setOpen(false)}
                 >
-                  Login
+                  Anmelden
                 </Link>
                 <Link
-                  href="/register"
+                  href="/registrieren"
                   className="flex w-1/2 h-12 items-center justify-center rounded-full bg-(--orange) px-6 text-center font-semibold text-white transition hover:opacity-90"
                   onClick={() => setOpen(false)}
                 >
-                  Get Started
+                  Registrieren
                 </Link>
               </>
             )}
