@@ -2,35 +2,11 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import Image from "next/image";
-import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import LibraryWaitlistCard from "@/components/LibraryWaitlistCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
-
-export const metadata: Metadata = {
-  title: "Volle Bibliothek - Über 30 Menüpläne für Mitglieder | Cook&Eat",
-  description:
-    "Bald verfügbar: die Cook&Eat Bibliothek mit über 30 weiteren 2-Gerichte-Menüplänen in allen Kategorien - exklusiv für Mitglieder. Jetzt eintragen und als Erste/r informiert werden.",
-  keywords:
-    "Cook&Eat Bibliothek, Menüpläne Mitglieder, Cook&Eat Warteliste, mehr Rezepte Cook&Eat",
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/bibliothek",
-  },
-  openGraph: {
-    title: "Cook&Eat - Die volle Bibliothek kommt bald",
-    description:
-      "Über 30 weitere Menüpläne in allen Kategorien, exklusiv für Mitglieder. Trag dich jetzt ein und wir informieren dich, sobald es losgeht.",
-  },
-  twitter: {
-    title: "Cook&Eat Bibliothek - bald verfügbar",
-    description: "30+ neue Menüpläne für Mitglieder. Jetzt eintragen, nichts verpassen.",
-  },
-};
+import QuestionareButton from "@/components/questionareButton";
 
 export default async function LibraryPage() {
   const session = await getSession();
@@ -212,12 +188,20 @@ export default async function LibraryPage() {
                     ) : (
                       <form action={downloadPlan}>
                         <input type="hidden" name="mealPlanId" value={plan.id} />
-                        <button
+                        {userDownloadCount === 0 ? (
+                          <button
                           type="submit"
                           className="h-12 w-full rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
                         >
                           {userDownloadCount === 0 ? "Plan herunterladen" : "Umfrage ausfüllen & herunterladen"}
-                        </button>
+                          </button>
+                        ) : (
+                          <QuestionareButton
+                            label="Umfrage ausfüllen & herunterladen"
+                            processedLabel={'Plan herunterladen'}
+                            className="h-12 w-full rounded-full bg-(--orange) text-sm font-semibold text-white transition hover:opacity-90"
+                          />
+                        )}
                       </form>
                     )}
                   </div>

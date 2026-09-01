@@ -1,1 +1,2 @@
-export { default, metadata } from "../menuplane/page";
+export { default } from "../menuplane/page";
+export { metadata } from "../menuplane/layout";
