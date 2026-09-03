@@ -1,0 +1,41 @@
+{
+  "Umfrage": {
+    "metaTitle": "Umfrage ausfüllen | Cook&Eat",
+    "metaDescription": "Beantworte vier kurze Fragen und lade deinen Menüplan als PDF herunter.",
+    "title": "Fülle die Umfrage aus, um dein Rezept zu erhalten",
+    "unavailable": "Aktuell ist keine Umfrage verfügbar."
+  },
+  "Questionnaire": {
+    "progress": "Frage {current} von {total}",
+    "optional": "(optional)",
+    "noQuestions": "Für diesen Schritt gibt es noch keine Fragen.",
+    "answerPlaceholder": "Deine Antwort",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Absenden",
+    "sending": "Wird gesendet …",
+    "unauthorized": "Bitte melde dich an.",
+    "notFound": "Umfrage nicht gefunden.",
+    "alreadyCompleted": "Du hast die Umfrage bereits ausgefüllt.",
+    "incomplete": "Bitte beantworte alle Pflichtfragen.",
+    "invalidAnswer": "Ungültige Antwort.",
+    "singleOnly": "Nur eine Antwort möglich.",
+    "maxSelect": "Bitte wähle höchstens {max} Antworten.",
+    "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  },
+  "QuestionnaireFlow": {
+    "completed": "Danke für das Ausfüllen der Umfrage!",
+    "back": "Zurück",
+    "downloadMenu": "Menü herunterladen"
+  },
+  "Download": {
+    "download": "Plan herunterladen",
+    "view": "PDF ansehen",
+    "open": "PDF öffnen",
+    "unauthorized": "Bitte melde dich an.",
+    "notFound": "Plan nicht gefunden.",
+    "noPdf": "Für diesen Plan steht derzeit kein PDF bereit.",
+    "questionnairePending": "Bitte fülle zuerst die Umfrage aus.",
+    "failed": "Etwas ist schiefgelaufen."
+  }
+}

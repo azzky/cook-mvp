@@ -1,12 +1,12 @@
-import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import LibraryWaitlistCard from "@/components/LibraryWaitlistCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import QuestionareButton from "@/components/questionareButton";
+import DownloadButton from "@/components/DownloadButton";
+import { t } from "@/lib/i18n";
+import { needsQuestionnaire } from "@/lib/questionnaire";
 
 export default async function LibraryPage() {
   const session = await getSession();
@@ -37,31 +37,12 @@ export default async function LibraryPage() {
     : [];
 
   const downloadedIds = new Set(downloads.map((d) => d.mealPlanId));
-  const userDownloadCount = downloads.length;
   const showcasePlans = mealPlans.slice(0, 2);
 
-  async function downloadPlan(formData: FormData) {
-    "use server";
-
-    const mealPlanId = formData.get("mealPlanId");
-    if (typeof mealPlanId !== "string" || !mealPlanId) {
-      return;
-    }
-
-    const currentSession = await getSession();
-    if (!currentSession) {
-      redirect("/registrieren");
-    }
-
-    await prisma.download.create({
-      data: {
-        userId: currentSession.userId,
-        mealPlanId,
-      },
-    });
-
-    revalidatePath("/menuplane");
-  }
+  // Whether the questionnaire still gates this user's downloads.
+  const questionnairePending = session
+    ? await needsQuestionnaire(session.userId)
+    : false;
 
   return (
     <div className="pb-12 md:pb-16">
@@ -171,14 +152,7 @@ export default async function LibraryPage() {
                       Menü entdecken
                     </Link>
 
-                    {isDownloaded && plan.pdfUrl ? (
-                      <Link
-                        href={plan.pdfUrl}
-                        className="flex h-12 w-full items-center justify-center rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
-                      >
-                        PDF öffnen
-                      </Link>
-                    ) : !session ? (
+                    {!session ? (
                       <Link
                         href="/registrieren"
                         className="flex h-12 w-full items-center justify-center rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
@@ -186,23 +160,16 @@ export default async function LibraryPage() {
                         Registrieren &amp; herunterladen
                       </Link>
                     ) : (
-                      <form action={downloadPlan}>
-                        <input type="hidden" name="mealPlanId" value={plan.id} />
-                        {userDownloadCount === 0 ? (
-                          <button
-                          type="submit"
-                          className="h-12 w-full rounded-full bg-(--green) text-sm font-semibold text-white transition hover:opacity-90"
-                        >
-                          {userDownloadCount === 0 ? "Plan herunterladen" : "Umfrage ausfüllen & herunterladen"}
-                          </button>
-                        ) : (
-                          <QuestionareButton
-                            label="Umfrage ausfüllen & herunterladen"
-                            processedLabel={'Plan herunterladen'}
-                            className="h-12 w-full rounded-full bg-(--orange) text-sm font-semibold text-white transition hover:opacity-90"
-                          />
-                        )}
-                      </form>
+                      <DownloadButton
+                        mealPlanId={plan.id}
+                        questionnaireHref={
+                          questionnairePending ? `/umfrage?plan=${plan.slug}` : null
+                        }
+                        label={isDownloaded ? t("Download.open") : t("Download.download")}
+                        className={`h-12 w-full rounded-full ${
+                          isDownloaded ? "bg-(--green)" : "bg-(--orange)"
+                        } text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-70`}
+                      />
                     )}
                   </div>
                 </article>

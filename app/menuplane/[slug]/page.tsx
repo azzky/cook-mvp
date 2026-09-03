@@ -1,5 +1,4 @@
-import { notFound, redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -8,6 +7,9 @@ import HowItWorks from "@/components/HowItWorks";
 import Instagram from "@/components/Instagram,";
 import ShareButton from "@/components/ShareButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import DownloadButton from "@/components/DownloadButton";
+import { t } from "@/lib/i18n";
+import { needsQuestionnaire } from "@/lib/questionnaire";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -48,36 +50,16 @@ export default async function LibraryPage({
 
   // Whether the current user has downloaded this specific plan
   const hasDownloaded = new Set(downloads.map((d) => d.mealPlanId)).has(mealPlan.id);
-  // Total number of downloads the user has made across all plans
-  const userDownloadCount = downloads.length;
   // Total download count for this plan across all users
   const planDownloadCount = mealPlan._count.downloads;
 
+  // Whether the questionnaire still gates this user's downloads.
+  const questionnairePending = session
+    ? await needsQuestionnaire(session.userId)
+    : false;
+
   // Alias for the rest of the file
   const mealPlans = mealPlan;
-
-  async function downloadPlan(formData: FormData) {
-    "use server";
-
-    const mealPlanId = formData.get("mealPlanId");
-    if (typeof mealPlanId !== "string" || !mealPlanId) {
-      return;
-    }
-
-    const currentSession = await getSession();
-    if (!currentSession) {
-      redirect("/registrieren");
-    }
-
-    await prisma.download.create({
-      data: {
-        userId: currentSession.userId,
-        mealPlanId,
-      },
-    });
-
-    revalidatePath(`/bibliothek/${slug}`);
-  }
 
   return (
     <main>
@@ -184,41 +166,20 @@ export default async function LibraryPage({
                   <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
                   Anmelden oder Registrieren
                 </Link>
-              ) : hasDownloaded && mealPlans.pdfUrl ? (
-                /* Already downloaded this plan: view PDF */
-                <a
-                  href={mealPlans.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 h-12 rounded-full bg-(--green) text-white font-semibold hover:opacity-90 transition-opacity"
+              ) : (
+                /* Signed in: the questionnaire gates the download when pending */
+                <DownloadButton
+                  mealPlanId={mealPlans.id}
+                  questionnaireHref={
+                    questionnairePending ? `/umfrage?plan=${mealPlans.slug}` : null
+                  }
+                  label={hasDownloaded ? t("Download.view") : t("Download.download")}
+                  className={`w-full flex items-center justify-center gap-2 h-12 rounded-full ${
+                    hasDownloaded ? "bg-(--green)" : "bg-(--orange)"
+                  } text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-70`}
                 >
                   <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                  PDF ansehen
-                </a>
-              ) : userDownloadCount === 0 ? (
-                /* Logged in, first-ever download: direct download */
-                <form action={downloadPlan}>
-                  <input type="hidden" name="mealPlanId" value={mealPlans.id} />
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 h-12 rounded-full bg-(--orange) text-white font-semibold hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                    Plan herunterladen
-                  </button>
-                </form>
-              ) : (
-                /* Logged in, has downloads before but not this one: survey first */
-                <form action={downloadPlan}>
-                  <input type="hidden" name="mealPlanId" value={mealPlans.id} />
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 h-12 rounded-full bg-(--orange) text-white font-semibold hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    <Image src="/DownloadSimple.svg" alt="" width={20} height={20} />
-                    Umfrage ausfüllen &amp; herunterladen
-                  </button>
-                </form>
+                </DownloadButton>
               )}
 
               {/* Share button */}

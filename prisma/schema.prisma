@@ -19,6 +19,8 @@ model User {
   downloads Download[]
   favorites Favorite[]
 
+  questionnaireResponses QuestionnaireResponse[]
+
   createdAt DateTime @default(now())
 }
 
@@ -49,6 +51,8 @@ model MealPlan {
   pdfUrl String?
 
   downloads Download[]
+
+  questionnaireResponses QuestionnaireResponse[]
 
   createdAt DateTime @default(now())
 }
@@ -109,4 +113,133 @@ model LibraryWaitlistEmail {
   email String @unique
 
   createdAt DateTime @default(now())
+}
+
+enum QuestionType {
+  SINGLE
+  MULTIPLE
+  TEXT
+}
+
+model Questionnaire {
+  id String @id @default(cuid())
+
+  slug  String  @unique
+  title String?
+
+  description String?
+
+  isActive Boolean @default(false)
+
+  questions Question[]
+  responses QuestionnaireResponse[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Question {
+  id String @id @default(cuid())
+
+  questionnaireId String
+  questionnaire   Questionnaire @relation(fields: [questionnaireId], references: [id], onDelete: Cascade)
+
+  step      Int
+  sortOrder Int @default(0)
+
+  type QuestionType
+
+  field String
+
+  label String
+  hint  String?
+
+  required Boolean @default(true)
+
+  maxSelect Int?
+
+  options QuestionOption[]
+  answers Answer[]
+
+  @@unique([questionnaireId, field])
+  @@index([questionnaireId, step, sortOrder])
+}
+
+model QuestionOption {
+  id String @id @default(cuid())
+
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  sortOrder Int @default(0)
+
+  value String
+  label String
+
+  hasTextInput    Boolean @default(false)
+  textPlaceholder String?
+
+  answers AnswerOption[]
+
+  @@unique([questionId, value])
+  @@index([questionId, sortOrder])
+}
+
+model QuestionnaireResponse {
+  id String @id @default(cuid())
+
+  questionnaireId String
+  questionnaire   Questionnaire @relation(fields: [questionnaireId], references: [id])
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  userEmail String?
+
+  mealPlanId String?
+  mealPlan   MealPlan? @relation(fields: [mealPlanId], references: [id])
+
+  userAgent  String?
+  referrer   String?
+  landingUrl String?
+
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+
+  answers Answer[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([questionnaireId, userId])
+  @@index([questionnaireId, createdAt])
+  @@index([userId])
+}
+
+model Answer {
+  id String @id @default(cuid())
+
+  responseId String
+  response   QuestionnaireResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id])
+
+  text String?
+
+  options AnswerOption[]
+
+  @@unique([responseId, questionId])
+}
+
+model AnswerOption {
+  answerId String
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  optionId String
+  option   QuestionOption @relation(fields: [optionId], references: [id])
+
+  text String?
+
+  @@id([answerId, optionId])
 }
