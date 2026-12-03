@@ -1,0 +1,549 @@
+{
+  "impressum": {
+    "title": "Impressum",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Anbieterin und verantwortlich für den Webauftritt Cook&Eat®"
+      },
+      {
+        "type": "address",
+        "text": "Informa GmbH\nRosmattstrasse 1A\n5621 Zufikon\nsupport@kochenmitsystem.ch"
+      },
+      {
+        "type": "heading",
+        "text": "Vertretung und Registerangaben"
+      },
+      {
+        "type": "paragraph",
+        "text": "Vertretungsberechtigte Person: Angelina Kraushaar, Geschäftsführerin"
+      },
+      {
+        "type": "paragraph",
+        "text": "UID: CHE-407.931.628"
+      },
+      {
+        "type": "heading",
+        "text": "Kontakt"
+      },
+      {
+        "type": "paragraph",
+        "text": "Für Fragen zu Cook&Eat®, zu den Menüplänen oder zum Datenschutz erreichen Sie uns unter der vorstehend genannten E-Mail-Adresse."
+      },
+      {
+        "type": "heading",
+        "text": "Haftungshinweis"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir erstellen die Inhalte dieser Webseite mit Sorgfalt. Soweit gesetzlich zulässig, übernehmen wir keine Gewähr für deren Richtigkeit, Vollständigkeit und/oder Aktualität."
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Haftung für Schäden aus der Nutzung der allgemeinen Webseiteninhalte ist im gesetzlich zulässigen Umfang ausgeschlossen. Vorbehalten bleiben Vorsatz, grobe Fahrlässigkeit sowie Ansprüche wegen Verletzung von Leben oder körperlicher Integrität und weitere zwingende gesetzliche Ansprüche. Unsere vertraglichen Pflichten und die Regelungen der Nutzungsbedingungen beziehungsweise AGB bleiben unberührt."
+      },
+      {
+        "type": "heading",
+        "text": "Externe Links"
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Webauftritte können Links zu Angeboten Dritter enthalten. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich. Werden uns konkrete Hinweise auf rechtswidrige Inhalte bekannt, prüfen wir die betreffenden Links und entfernen sie, soweit angezeigt."
+      },
+      {
+        "type": "heading",
+        "text": "Urheberrechte"
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Rechte an Texten, Bildern, Grafiken und sonstigen Inhalten des Webauftrittes sowie an den PDF-Unterlagen stehen der Informa GmbH oder den jeweiligen Rechteinhabern zu. Soweit die Inhalte rechtlich geschützt sind, bedürfen eine Vervielfältigung, Bearbeitung, Veröffentlichung oder Verwertung über den gesetzlich erlaubten oder ausdrücklich gestatteten Gebrauch hinaus der vorgängigen Zustimmung der berechtigten Person. Für die Verwendung heruntergeladener Menüpläne gelten die in den Nutzungsbedingungen beziehungsweise AGB eingeräumten Rechte."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Wir, die Informa GmbH, Rosmattstrasse 1A, 5621 Zufikon, betreiben unseren Webauftritt unter der Bezeichnung Cook&Eat® und bieten darüber kostenlose Menüpläne als PDF an. Wir sind Verantwortliche für die in dieser Erklärung beschriebene Bearbeitung Ihrer Personendaten. Für Fragen zum Datenschutz erreichen Sie uns unter support@kochenmitsystem.ch."
+      },
+      {
+        "type": "paragraph",
+        "text": "Im Nachfolgenden zeigen wir Ihnen auf, ob und wie wir Ihre Daten bearbeiten. Diese Erklärung gilt für unseren WEbauftritt, die Registrierung und Downloads, die Teilnahme an Fragebögen sowie unsere Kommunikation mit Ihnen. Wir beachten das schweizerische Datenschutzgesetz (DSG) und, soweit anwendbar, die EU-Datenschutz-Grundverordnung (DSGVO)."
+      },
+      {
+        "type": "heading",
+        "text": "Datenbearbeitung, -speicherung, -löschung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir bearbeiten Personendaten, die Sie uns über unseren Webauftritt, bei der Registrierung, beim Bezug eines Menüplans, im Fragebogen oder bei einer Kontaktaufnahme mitteilen. Hinzu kommen technische Daten, die bei der Nutzung unseres Webauftrittes entstehen. Dazu gehören insbesondere:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Ihre E-Mail-Adresse, ein freiwillig angegebener Name sowie Anmelde- und Verifizierungsdaten;",
+          "die abgerufenen Menüpläne und Angaben darüber, ob der Fragebogen bereits bearbeitet wurde;",
+          "Ihre Antworten zu Kochgewohnheiten, insbesondere Kochhäufigkeit und Haushaltsgrösse;",
+          "Inhalte Ihrer Anfragen sowie Angaben zu Newsletter-Anmeldungen, Abmeldungen und erteilten Einwilligungen;",
+          "technische Zugriffs- und Nutzungsdaten wie IP-Adresse, Browserangaben, Zugriffszeitpunkte und Onlinekennungen."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir verwenden diese Daten, um Ihr Nutzerkonto zu führen, Downloads zu ermöglichen, Anfragen zu beantworten und die Sicherheit unserer Webseite zu gewährleisten. Zur Prüfung und Weiterentwicklung des Produktkonzepts werten wir aus, welche Pläne bezogen werden und welche Kochgewohnheiten unsere Nutzer:innen angeben. Für diese Beurteilung verwenden wir zusammengefasste Ergebnisse. Solange Angaben einem Nutzerkonto oder einer Kennung zugeordnet werden können, behandeln wir sie als Personendaten."
+      },
+      {
+        "type": "paragraph",
+        "text": "Für den ersten kostenlosen Download ist eine Registrierung mit Ihrer eigenen E-Mail-Adresse erforderlich. Wir bearbeiten die für die Anmeldung und den Schutz Ihres Zugangs benötigten Daten. Ab dem zweiten Download wird ein kurzer Fragebogen angezeigt. Bei den inhaltlichen Fragen können Sie «keine Angabe» wählen. Angaben zu Krankheiten, Allergien oder anderen Gesundheitsdaten werden nicht verlangt. Bitte teilen Sie uns auch keine Angaben mit, die andere Personen identifizierbar machen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Nach Schweizer Recht beachten wir insbesondere die Grundsätze der Transparenz, Zweckbindung und Verhältnismässigkeit. Soweit die DSGVO anwendbar ist, kommen je nach Bearbeitungszweck folgende Rechtsgrundlagen zur Anwendung: Ihre Einwilligung, insbesondere für den Newsletter und die freiwillige weitergehende Webanalyse (Art. 6 Abs. 1 lit. a DSGVO); die Erfüllung des Nutzungsvertrags oder erforderliche vorvertragliche Massnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO); die Erfüllung gesetzlicher Verpflichtungen (Art. 6 Abs. 1 lit. c DSGVO); unsere berechtigten Interessen an einem sicheren Betrieb und einer auf das erforderliche Mass beschränkten Produktstatistik, sofern Ihre Interessen und Grundrechte nicht überwiegen (Art. 6 Abs. 1 lit. f DSGVO)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Im Rahmen einer erteilten Einwilligung bearbeiten wir Ihre Daten innerhalb der Grenzen dieser Einwilligung. Sie können diese jederzeit für die Zukunft widerrufen. Die Rechtmässigkeit der bis zum Widerruf erfolgten Bearbeitung bleibt unberührt. Die Kenntnisnahme dieser Datenschutzerklärung ersetzt keine erforderliche Einwilligung."
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir löschen oder anonymisieren Personendaten, sobald sie für die beschriebenen Zwecke nicht mehr benötigt werden und keine gesetzlichen Pflichten oder berechtigten Nachweis- und Rechtswahrungsinteressen einer Löschung entgegenstehen. Kontodaten bearbeiten wir grundsätzlich für die Dauer des Nutzerkontos. Nach dessen Löschung entfernen oder anonymisieren wir die zugehörigen Daten nach diesen Kriterien. Bei Abschluss der Testphase prüfen wir, welche Daten weiterhin benötigt werden."
+      },
+      {
+        "type": "paragraph",
+        "text": "Für Newsletterdaten, technische Protokolle und freiwillige Analysen gelten ergänzend die nachstehend beschriebenen Zwecke und Aufbewahrungskriterien. Sicherungskopien werden im vorgesehenen Sicherungszyklus überschrieben; bereits gelöschte Daten werden daraus nicht wieder für den laufenden Betrieb verwendet. Daten, die ausschliesslich zur Erfüllung gesetzlicher Pflichten oder zur Wahrung von Rechtsansprüchen aufbewahrt werden, verwenden wir nur noch für diese Zwecke."
+      },
+      {
+        "type": "heading",
+        "text": "Weitergabe an Dritte"
+      },
+      {
+        "type": "paragraph",
+        "text": "Für den Betrieb unseres Webauftritts, die Kontoführung, den Versand von E-Mails und die beschriebenen Auswertungen setzen wir die nachstehend aufgeführten Dienstleister ein. Sie erhalten die Daten, die sie für ihre jeweilige Aufgabe benötigen. Soweit sie Daten in unserem Auftrag bearbeiten, verpflichten wir sie vertraglich zur zweckgebundenen Bearbeitung und zu angemessenem Datenschutz. Der Zugang durch Mitarbeitende und beigezogene Fachpersonen richtet sich nach deren Aufgaben und Berechtigungen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir treffen angemessene technische und organisatorische Massnahmen zum Schutz Ihrer Daten. Eine Bekanntgabe an Behörden, Gerichte oder beigezogene Berater erfolgt, soweit sie gesetzlich vorgeschrieben oder zur Geltendmachung und/oder Verteidigung von Rechtsansprüchen erforderlich ist."
+      },
+      {
+        "type": "paragraph",
+        "text": "Personendaten werden in der Schweiz, Europa und teilweise in den USA bearbeitet. Ein Speicherort in der Schweiz oder in Europa schliesst ausländische Zugriffe nicht aus."
+      },
+      {
+        "type": "paragraph",
+        "text": "Soweit ein Empfängerstaat keinen gesetzlich anerkannten angemessenen Datenschutz gewährleistet, erfolgt die Bekanntgabe gestützt auf geeignete Garantien, insbesondere anerkannte Standarddatenschutzklauseln mit den erforderlichen Schweizer Anpassungen und ergänzenden Schutzmassnahmen. Weitere Angaben und eine Kopie der massgebenden Garantien erhalten Sie auf Anfrage; schutzwürdige Informationen können abgedeckt werden."
+      },
+      {
+        "type": "heading",
+        "text": "Bereitstellung unserer Dienste und Erstellung von Logfiles"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unser System bearbeitet beim Aufruf der Webauftritte automatisch technische Informationen in sogenannten Logfiles. Dazu gehören insbesondere:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Browsertyp und -version sowie Betriebssystem;",
+          "IP-Adresse und Datum und Uhrzeit des Zugriffs;",
+          "aufgerufene Adresse und verweisende Webseite;",
+          "technische Status-, Sicherheits- und Fehlermeldungen."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Diese Angaben können einen Personenbezug aufweisen. Wir verwenden sie zur Bereitstellung des jeweiligen Webauftrittes, zur Gewährleistung der Betriebssicherheit, zur Missbrauchsabwehr und zur Behebung technischer Störungen. Protokolle werden gelöscht, sobald sie für diese Zwecke oder die Abklärung konkreter Vorfälle nicht mehr erforderlich sind. Eine Löschung unmittelbar nach jeder Sitzung wird nicht vorausgesetzt."
+      },
+      {
+        "type": "paragraph",
+        "text": "Die für die Auslieferung und Sicherheit des Webauftrittes notwendigen technischen Bearbeitungen können bei deren Nutzung nicht vollständig ausgeschaltet werden. Eine freiwillige weitergehende Nutzungsanalyse richtet sich nach dem folgenden Abschnitt."
+      },
+      {
+        "type": "heading",
+        "text": "Cookies, Tracking und andere Technologien"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir setzen auf der jeweiligen Webseite Cookies und vergleichbare Technologien ein. Cookies sind kleine Dateien, die von Ihrem Browser gespeichert werden. Technisch erforderliche Speicherfunktionen dienen insbesondere der Anmeldung, der Sitzungsverwaltung, der Sicherheit und der Speicherung Ihrer Datenschutzeinstellungen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie können die Verwendung von Cookies in Ihren Browsereinstellungen einschränken und bereits gespeicherte Cookies löschen. Dadurch können einzelne Funktionen unserer Webseite oder überhaupt das korrekte Anzeigen beeinträchtigt werden."
+      },
+      {
+        "type": "paragraph",
+        "text": "Eine weitergehende Analyse Ihres Verhaltens auf unserer Webseite wird erst nach Ihrer gesonderten Zustimmung aktiviert. Dabei können Seitenaufrufe, Klicks, Downloads, Verweildauer, Herkunft sowie Geräte- und Browserangaben mit einer Onlinekennung ausgewertet werden. Diese Analyse dient der Verbesserung unserer Webseite und unseres Produktkonzepts. Sie können sie ablehnen und die kostenlosen Downloads weiterhin nutzen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ihre Auswahl können Sie über die auf der Webseite erreichbaren Analyse-Einstellungen jederzeit ändern oder eine Einwilligung für die Zukunft widerrufen. Dort sowie im nachstehenden Abschnitt finden Sie Angaben zum eingesetzten Dienst, zu den Kennungen und deren Laufzeiten. E-Mail-Adressen, Passwörter und Fragebogenantworten übermitteln wir nicht an den Analysedienst."
+      },
+      {
+        "type": "heading",
+        "text": "Verwendete Tools, Applikationen und sonstige Technologien"
+      },
+      {
+        "type": "subheading",
+        "text": "Registrierung und Speicherung der Nutzerdaten"
+      },
+      {
+        "type": "paragraph",
+        "text": "Für die Registrierung und Speicherung der Nutzerdaten nutzen wir die Dienste von Databricks, Inc., 160 Spear Street, Suite 1300, San Francisco, CA 94105, USA[P1.1]. Bearbeitet werden insbesondere Konto- und Anmeldedaten, Downloadangaben und die mitgeteilten Fragebogenantworten. Weitere Informationen finden Sie unter: https://www.databricks.com/legal/privacynotice."
+      },
+      {
+        "type": "subheading",
+        "text": "Benachrichtigung zur Bibliothek"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wenn Sie sich ausschliesslich für die Ankündigung der vollständigen Bibliothek anmelden, verwenden wir Ihre E-Mail-Adresse nur für die Bestätigung dieser Anmeldung und die angekündigte Benachrichtigung. Daraus entsteht keine Anmeldung zum allgemeinen Newsletter. Nach dem Versand und Abschluss der erforderlichen Nachbearbeitung löschen wir die dafür erhobenen Daten, soweit keine gesonderte Newsletter-Anmeldung oder andere zulässige Aufbewahrung vorliegt."
+      },
+      {
+        "type": "subheading",
+        "text": "Webanalyse und Verwaltung Ihrer Auswahl"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mit Ihrer Einwilligung verwenden wir Google Analytics, einen Webanalysedienst von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Damit werten wir die im Abschnitt zu Cookies und Tracking beschriebenen Nutzungsereignisse aus. Die Zuordnung zu einer Onlinekennung macht diese Daten nicht automatisch anonym."
+      },
+      {
+        "type": "paragraph",
+        "text": "Google Analytics verwendet insbesondere die Cookies «_ga» zur Unterscheidung von Nutzerinnen und Nutzern sowie «_ga_<container-id>» zur Speicherung des Sitzungsstatus. Die standardmässige Laufzeit beträgt jeweils zwei Jahre. Browsereinstellungen und technische Beschränkungen können die tatsächliche Laufzeit verkürzen. Ihre Auswahl und spätere Änderungen werden mit dem Zeitpunkt und den für den Nachweis erforderlichen technischen Angaben dokumentiert."
+      },
+      {
+        "type": "paragraph",
+        "text": "Nutzer- und ereignisbezogene Analysedaten werden nach drei Monaten gelöscht oder anonymisiert. Die Aufbewahrung dieser Daten ist von der Laufzeit der Cookies zu unterscheiden. Für zusammengefasste statistische Auswertungen gelten die vorstehenden allgemeinen Aufbewahrungskriterien. Die Bearbeitungsstaaten und Transfergrundlagen sind im Abschnitt zur Weitergabe an Dritte aufgeführt."
+      },
+      {
+        "type": "paragraph",
+        "text": "Datenschutzvertretung von Google Ireland Limited in der Schweiz: VISCHER AG, Google Ireland Data Protection Representative, Schützengasse 1, CH-8001 Zürich, google_ireland_dprep@vischer.com."
+      },
+      {
+        "type": "paragraph",
+        "text": "Weitere Informationen zur Datenbearbeitung durch Google finden Sie unter: https://policies.google.com/technologies/partner-sites sowie https://policies.google.com/privacy."
+      },
+      {
+        "type": "subheading",
+        "text": "Instagram"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unsere Webseite enthält Links zu Instagram. Wenn Sie einem solchen Link folgen, verlassen Sie unsere Webseite und rufen das Angebot des jeweiligen Anbieters auf. Für dessen Bearbeitung Ihrer Daten gelten die dortigen Datenschutzhinweise."
+      },
+      {
+        "type": "heading",
+        "text": "Auskunftsrecht"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie können von uns Auskunft darüber verlangen, ob und welche Sie betreffenden Personendaten wir bearbeiten. Die nachfolgend beschriebenen Rechte richten sich nach dem jeweils anwendbaren Datenschutzrecht. Unter den gesetzlichen Voraussetzungen umfasst die Auskunft insbesondere:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "die Zwecke der Bearbeitung und die bearbeiteten Personendaten beziehungsweise Datenkategorien;",
+          "die Empfänger oder Kategorien von Empfängern, denen Daten bekanntgegeben werden;",
+          "die Empfängerstaaten und die massgebenden Garantien bei Bekanntgaben ins Ausland;",
+          "die Aufbewahrungsdauer oder die Kriterien für deren Festlegung;",
+          "die verfügbaren Angaben zur Herkunft von Daten, die nicht bei Ihnen beschafft wurden;",
+          "die Ihnen zustehenden Rechte sowie Angaben zu einer automatisierten Einzelentscheidung, soweit eine solche vorliegt und eine gesetzliche Informationspflicht besteht."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Wenden Sie sich hierfür an die eingangs genannte Kontaktadresse. Wir können einen angemessenen Identitätsnachweis verlangen. Die Auskunft erfolgt grundsätzlich kostenlos und nach Schweizer Recht in der Regel innert 30 Tagen. Gesetzliche Einschränkungen bleiben vorbehalten."
+      },
+      {
+        "type": "heading",
+        "text": "Recht auf Berichtigung und Löschung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie haben das Recht, unrichtige Sie betreffende Personendaten berichtigen und unvollständige Angaben ergänzen zu lassen. Unter den gesetzlichen Voraussetzungen können Sie zudem die Löschung Ihrer Daten verlangen, insbesondere wenn:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "die Daten für die Zwecke, für die sie beschafft oder bearbeitet wurden, nicht mehr benötigt werden;",
+          "Sie eine Einwilligung widerrufen und keine andere zulässige Grundlage für die weitere Bearbeitung besteht;",
+          "Sie einer Bearbeitung wirksam widersprechen und keine vorrangigen Gründe für deren Fortsetzung bestehen;",
+          "Daten unrechtmässig bearbeitet wurden oder eine gesetzliche Pflicht zur Löschung besteht."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie können die Löschung Ihres Nutzerkontos über die eingangs genannte Kontaktadresse verlangen. Die Aufbewahrung erforderlicher Nachweis- und Rechtswahrungsdaten richtet sich nach den vorstehend beschriebenen Kriterien und den nachfolgenden Ausnahmen."
+      },
+      {
+        "type": "heading",
+        "text": "Recht auf Einschränkung der Verarbeitung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Soweit das anwendbare Datenschutzrecht dies vorsieht, können Sie die Einschränkung der Bearbeitung verlangen, insbesondere wenn:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Sie die Richtigkeit der Daten bestreiten, für die Dauer der erforderlichen Prüfung;",
+          "eine Bearbeitung unrechtmässig ist und Sie statt der Löschung deren Einschränkung verlangen;",
+          "wir die Daten nicht mehr benötigen, Sie diese aber zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen brauchen;",
+          "Sie Widerspruch eingelegt haben und die Voraussetzungen für dessen Behandlung noch geprüft werden."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Bei einer solchen Einschränkung bearbeiten wir die Daten ausser zu ihrer Aufbewahrung nur noch im gesetzlich zulässigen Umfang, insbesondere mit Ihrer Einwilligung, zur Wahrung von Rechtsansprüchen oder zum Schutz der Rechte anderer Personen. Soweit gesetzlich vorgeschrieben, informieren wir Sie, bevor eine Einschränkung aufgehoben wird."
+      },
+      {
+        "type": "heading",
+        "text": "Information und Mitteilungspflicht gegenüber Dritten"
+      },
+      {
+        "type": "paragraph",
+        "text": "Soweit gesetzlich erforderlich, informieren wir Empfänger, denen Ihre Personendaten bekanntgegeben wurden, über Berichtigungen, Löschungen oder Einschränkungen. Gesetzliche Ausnahmen, insbesondere bei Unmöglichkeit oder unverhältnismässigem Aufwand, bleiben vorbehalten. Auf Anfrage erteilen wir die gesetzlich vorgesehenen Angaben zu den betroffenen Empfängern."
+      },
+      {
+        "type": "paragraph",
+        "text": "Haben wir Daten öffentlich gemacht und sind wir zu deren Löschung verpflichtet, treffen wir die gesetzlich erforderlichen angemessenen Massnahmen, um weitere verantwortliche Stellen über das Löschungsbegehren zu informieren."
+      },
+      {
+        "type": "heading",
+        "text": "Ausnahmen vom Recht auf Löschung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Eine weitere Aufbewahrung kann insbesondere zur Erfüllung gesetzlicher Pflichten, zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen oder zum Schutz gesetzlich anerkannter Rechte anderer Personen erforderlich sein. Wir beschränken die weitere Bearbeitung auf die hierfür zulässigen Zwecke."
+      },
+      {
+        "type": "heading",
+        "text": "Recht auf Datenübertragbarkeit"
+      },
+      {
+        "type": "paragraph",
+        "text": "Soweit die gesetzlichen Voraussetzungen erfüllt sind, können Sie die Personendaten, die Sie uns bereitgestellt haben, in einem gängigen, maschinenlesbaren Format herausverlangen. Dies betrifft insbesondere automatisierte Bearbeitungen, die auf Ihrer Einwilligung oder einem Vertrag mit Ihnen beruhen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie können unter den gesetzlichen Voraussetzungen auch die direkte Übertragung an einen anderen Verantwortlichen verlangen, soweit dies technisch möglich ist und nach dem anwendbaren Recht geschuldet ist. Die Rechte und Freiheiten anderer Personen bleiben vorbehalten."
+      },
+      {
+        "type": "heading",
+        "text": "Widerspruchsrecht"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie können einer Bearbeitung Ihrer Personendaten nach Massgabe des anwendbaren Datenschutzrechts widersprechen. Soweit die DSGVO anwendbar ist, können Sie insbesondere aus Gründen Ihrer besonderen Situation einer Bearbeitung aufgrund berechtigter Interessen widersprechen. Wir bearbeiten die Daten dann nur weiter, wenn die gesetzlichen Voraussetzungen dafür erfüllt sind, insbesondere wenn zwingende schutzwürdige Gründe oder Erfordernisse der Rechtswahrung bestehen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Der Verwendung Ihrer Daten für Direktwerbung können Sie jederzeit widersprechen. Wir verwenden Ihre Daten danach nicht mehr für diesen Zweck. Eine erteilte Einwilligung können Sie jederzeit für die Zukunft widerrufen; die Rechtmässigkeit der bisherigen Bearbeitung bleibt unberührt."
+      },
+      {
+        "type": "heading",
+        "text": "Recht auf Beschwerde bei einer Aufsichtsbehörde"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie können dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB), Feldeggweg 1, 3003 Bern, eine mögliche Datenschutzverletzung anzeigen. Weitere Informationen finden Sie unter https://www.edoeb.admin.ch."
+      },
+      {
+        "type": "paragraph",
+        "text": "Soweit die DSGVO anwendbar ist, haben Sie das Recht auf Beschwerde bei einer zuständigen Datenschutzaufsichtsbehörde, insbesondere am Ort Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder des mutmasslichen Verstosses. Gerichtliche Rechtsbehelfe bleiben vorbehalten."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cook&Eat®, November 2026"
+      }
+    ]
+  },
+  "terms": {
+    "title": "Allgemeine Geschäfts- und Nutzungsbedingungen",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Geltungsbereich und Umfang"
+      },
+      {
+        "type": "paragraph",
+        "text": "Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für die Nutzung der Webauftritte Cook&Eat® und den Bezug kostenloser sowie kostenpflichtiger digitaler Menüpläne und weiterer Downloadprodukte. Vertragspartnerin ist Informa GmbH, Rosmattstrasse 1A, 5621 Zufikon (nachfolgend «wir» oder «uns»). Sie erreichen uns unter support@kochenmitsystem.ch."
+      },
+      {
+        "type": "paragraph",
+        "text": "Unsere Angebote richten sich an private Nutzer:innen. Preis-, Zahlungs- und Rückerstattungsbestimmungen gelten nur für kostenpflichtige Produkte. Welche Inhalte kostenlos und welche kostenpflichtig sind, wird vor dem jeweiligen Bezug ausgewiesen. Massgebend sind die Produktbeschreibung, individuelle Vereinbarungen und die beim Vertragsabschluss einbezogene Fassung dieser AGB. Individuelle Vereinbarungen gehen vor."
+      },
+      {
+        "type": "heading",
+        "text": "Hinweis vor Registrierung und Bestellung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bitte lesen Sie diese AGB sorgfältig durch, bevor Sie sich registrieren, einen Menüplan herunterladen oder ein kostenpflichtiges Produkt bestellen. Die AGB werden Ihnen vor dem jeweiligen Abschluss zugänglich gemacht und von Ihnen akzeptiert. Sie können die massgebende Fassung speichern oder ausdrucken. Ihre Eingaben und die ausgewählten Produkte können Sie vor dem Absenden prüfen und berichtigen. Kostenpflichtige Bestellungen setzen die erforderliche Handlungsfähigkeit voraus. Minderjährige bestellen mit Zustimmung ihrer gesetzlichen Vertretung, soweit eine solche Zustimmung erforderlich ist."
+      },
+      {
+        "type": "heading",
+        "text": "Vertragsabschluss"
+      },
+      {
+        "type": "paragraph",
+        "text": "Das kostenlose Nutzungsverhältnis kommt zustande, wenn Sie die Registrierung unter Annahme dieser AGB abschliessen und wir Ihr Konto freischalten oder den angeforderten Menüplan bereitstellen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Darstellung kostenpflichtiger Produkte ist ein unverbindlicher Onlinekatalog. Mit Anklicken der Schaltfläche «Zahlungspflichtig bestellen» geben Sie eine verbindliche Bestellung ab. Wir bestätigen deren Eingang unverzüglich elektronisch. Eine reine Eingangsbestätigung stellt noch keine Annahme dar. Nach erfolgreicher Zahlung kommt der Kaufvertrag zustande, sobald wir die Bestellung ausdrücklich annehmen oder das bestellte Produkt freischalten. Wird die Bestellung nicht angenommen, erstatten wir bereits erhaltene Zahlungen zurück."
+      },
+      {
+        "type": "heading",
+        "text": "Unsere Pflichten und Leistungen"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir erstellen unsere Inhalte sorgfältig und stellen die im jeweiligen Angebot beschriebenen digitalen Produkte bereit. Die 2-Gerichte-Menüpläne können insbesondere Rezepte, Einkaufslisten und Kochanleitungen enthalten. Inhalt, Umfang, Sprache, Dateiformat und besondere technische Voraussetzungen ergeben sich aus der Produktbeschreibung. Lebensmittel und Küchenutensilien sind nicht Bestandteil des Angebots."
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Unterlagen enthalten allgemeine Anleitungen zum Kochen und ersetzen keine individuelle medizinische oder ernährungstherapeutische Beratung. Mengen, Zubereitungszeiten und Angaben zu Einsparungen sind Richtwerte. Ein bestimmter gesundheitlicher oder wirtschaftlicher Erfolg wird nicht zugesichert."
+      },
+      {
+        "type": "heading",
+        "text": "Mitwirkungspflichten und Ihre Pflichten"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sie geben Ihre Daten richtig und vollständig an und verwenden für die Registrierung eine eigene, erreichbare E-Mail-Adresse. Zugangsdaten sind vor dem Zugriff Dritter zu schützen. Vermuten Sie einen unbefugten Zugriff, informieren Sie uns umgehend. Für den Bezug benötigen Sie ein geeignetes Endgerät, eine Internetverbindung und eine Software für das angegebene Dateiformat. Eigene Verbindungs-, Geräte- und Druckkosten tragen Sie selbst."
+      },
+      {
+        "type": "paragraph",
+        "text": "Prüfen Sie Zutaten und Produktangaben auf Allergene und persönliche Unverträglichkeiten. Beachten Sie Hygiene, Kühlung, Lagerung und sachgerechtes Aufwärmen. Bei geänderten Zutaten oder Portionsgrössen sind die Arbeitsschritte entsprechend anzupassen."
+      },
+      {
+        "type": "heading",
+        "text": "Kostenlose Downloads und Fragebogen"
+      },
+      {
+        "type": "paragraph",
+        "text": "Für den ersten kostenlosen Download ist eine Registrierung erforderlich. Ab dem zweiten Download wird ein kurzer Fragebogen zu Kochgewohnheiten und Haushaltsgrösse angezeigt. Bei den inhaltlichen Fragen können Sie «keine Angabe» wählen und den Plan anschliessend herunterladen. Gesundheitsangaben und Angaben, die andere Personen identifizierbar machen, werden nicht verlangt."
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Registrierung und kostenlose Downloads begründen weder eine Zahlungspflicht noch ein kostenpflichtiges Abonnement. Eine Newsletter-Anmeldung und die Zustimmung zu freiwilligen Analysediensten sind dafür nicht erforderlich. Spätere kostenpflichtige Angebote bedürfen einer gesonderten Bestellung. Ein Einzelkauf begründet kein Abonnement."
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir können das kostenlose Angebot für die Zukunft ändern, einschränken oder beenden. Ein Anspruch auf weitere kostenlose Pläne oder einen dauernden Zugang zu einer Onlinebibliothek besteht nicht. Bereits eingeräumte Nutzungsrechte an rechtmässig bezogenen PDFs bleiben bestehen."
+      },
+      {
+        "type": "heading",
+        "text": "Preise und Zahlungsbedingungen"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bei kostenpflichtigen Produkten gilt der vor der Bestellung angezeigte Gesamtpreis in der ausgewiesenen Währung einschliesslich allfälliger gesetzlich geschuldeter Mehrwertsteuer und weiterer ausgewiesener Kosten. Bei digitalen Downloads fallen keine Versandkosten an."
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Zahlung erfolgt über die im Bestellvorgang angebotenen Zahlungsmittel und den dort bezeichneten Zahlungsdienstleister. Kostenpflichtige Produkte werden nach bestätigter Zahlung freigeschaltet. Eine nachträgliche Änderung unserer Preise berührt bereits abgeschlossene Käufe nicht."
+      },
+      {
+        "type": "heading",
+        "text": "Bereitstellung und Beanstandungen"
+      },
+      {
+        "type": "paragraph",
+        "text": "Digitale Produkte werden über einen Downloadlink oder das Nutzerkonto bereitgestellt. Soweit das Angebot keine andere Frist nennt, erfolgt dies bei Käufen nach bestätigter Zahlung. Sie erhalten eine elektronische Vertragsbestätigung mit den wesentlichen Bestellangaben und der einbezogenen AGB-Fassung. Allfällige Befristungen des Downloadlinks oder Beschränkungen der Abrufzahl werden vor der Bestellung angezeigt. Speichern Sie die bezogene Datei auf Ihrem eigenen Gerät."
+      },
+      {
+        "type": "paragraph",
+        "text": "Kann eine Datei nicht geöffnet werden oder stellen Sie einen Fehler fest, teilen Sie uns dies möglichst rasch mit und beschreiben Sie das Problem. Wir prüfen die Meldung und stellen einen funktionierenden Zugang beziehungsweise eine berichtigte Datei bereit. Eine dauernde Onlineablage, laufende Erweiterungen oder zusätzliche Leistungen sind nur geschuldet, wenn dies im Angebot zugesagt wird."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bei kostenpflichtigen Produkten haben Sie Anspruch auf einen Inhalt, der der vereinbarten Beschreibung entspricht und unter den angegebenen technischen Voraussetzungen nutzbar ist. Wir beheben einen Mangel innerhalb angemessener Frist durch Nachbesserung oder Ersatz. Bleibt der Erfolg der Nachbesserung aus, schlägt sie fehl oder ist sie unzumutbar, können Sie eine angemessene Herabsetzung des Preises oder bei einem erheblichen Mangel die Aufhebung des betroffenen Kaufs und Rückerstattung verlangen."
+      },
+      {
+        "type": "paragraph",
+        "text": "Stellen wir ein bezahltes Produkt trotz angemessener Nachfrist nicht bereit, können Sie den betroffenen Kauf aufheben und die Rückerstattung verlangen. Gesetzliche Fälle, in denen keine Nachfrist erforderlich ist, sowie weitere zwingende Ansprüche bleiben vorbehalten. Eine verspätete Fehlermeldung führt nicht allein zum Verlust zwingender Rechte."
+      },
+      {
+        "type": "heading",
+        "text": "Widerruf und Stornierung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Für Käufe, die dem schweizerischen Recht unterstehen, räumen wir kein vertragliches Widerrufs- oder Rückgaberecht ein. Nach Vertragsabschluss können Bestellungen nur mit unserer Zustimmung geändert oder aufgehoben werden. Zwingende gesetzliche Widerrufsrechte und Ansprüche wegen Mängeln, Nichtbereitstellung oder verspäteter Bereitstellung bleiben vorbehalten."
+      },
+      {
+        "type": "heading",
+        "text": "Nutzungsrechte und Immaterialgüterrechte"
+      },
+      {
+        "type": "paragraph",
+        "text": "Die Rechte an der Webseite, an Texten, Bildern, Gestaltung und sonstigen geschützten Inhalten verbleiben bei uns oder den jeweiligen Berechtigten. Mit dem rechtmässigen Bezug eines kostenlosen Produkts beziehungsweise nach vollständiger Bezahlung eines kostenpflichtigen Produkts erhalten Sie ein einfaches, zeitlich unbeschränktes Recht, die Datei für den privaten Gebrauch und innerhalb Ihres Haushalts zu speichern, auszudrucken und zu verwenden."
+      },
+      {
+        "type": "paragraph",
+        "text": "Soweit Inhalte rechtlich geschützt sind, bedürfen eine darüber hinausgehende Weitergabe, Bearbeitung, Veröffentlichung, Weiterveräusserung oder gewerbliche Verwertung der vorgängigen Zustimmung der berechtigten Person. Gesetzlich erlaubte Nutzungen bleiben vorbehalten. Die Beendigung eines Nutzerkontos entzieht Ihnen die Nutzungsrechte an bereits rechtmässig bezogenen Produkten nicht."
+      },
+      {
+        "type": "heading",
+        "text": "Verfügbarkeit und Haftung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir bemühen uns um einen zuverlässigen Betrieb der Webseite. Wartungsarbeiten, Sicherheitsmassnahmen oder technische Störungen können die Nutzung vorübergehend beeinträchtigen. Unsere Pflicht, bezahlte Produkte vertragsgemäss bereitzustellen und bestehende Mängel zu beheben, bleibt unberührt."
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir haften unbeschränkt für Schäden, die wir vorsätzlich oder grobfahrlässig verursachen, sowie in allen Fällen zwingender Haftung. Ansprüche wegen Verletzung von Leben oder körperlicher Integrität bleiben unberührt. Bei leichter Fahrlässigkeit haften wir, soweit gesetzlich zulässig, nur bei Verletzung einer wesentlichen Vertragspflicht und nur für den vorhersehbaren, unmittelbaren Schaden. Ansprüche auf Bereitstellung, Mängelbehebung, Preisherabsetzung oder Rückerstattung nach diesen AGB werden dadurch nicht beschränkt."
+      },
+      {
+        "type": "heading",
+        "text": "Vertragsdauer und Vertragsbeendigung"
+      },
+      {
+        "type": "paragraph",
+        "text": "Das kostenlose Nutzungsverhältnis läuft auf unbestimmte Zeit. Sie können die Nutzung jederzeit einstellen und die Löschung Ihres Kontos verlangen. Einzelkäufe begründen keine fortlaufende Bezugs- oder Zahlungspflicht. Die Kontolöschung lässt bereits abgeschlossene Käufe und bestehende Ansprüche unberührt."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bei konkreten Anhaltspunkten für Missbrauch, erhebliche Rechtsverletzungen oder eine Gefährdung der Sicherheit können wir den Zugang einschränken oder sperren und das Nutzungsverhältnis beenden. Soweit die Umstände es zulassen, geben wir Ihnen zuvor Gelegenheit zur Stellungnahme oder Behebung. Noch nicht erfüllte Verpflichtungen aus bezahlten Einzelkäufen bleiben bestehen, soweit der betreffende Vertrag nicht rechtmässig aufgehoben wird."
+      },
+      {
+        "type": "heading",
+        "text": "Datenschutz"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir bearbeiten Personendaten nach den anwendbaren Datenschutzbestimmungen. Weitere Informationen zu Registrierung, Downloads, Fragebogen, Newsletter, Analysediensten und den Rechten betroffener Personen finden Sie in unserer Datenschutzerklärung."
+      },
+      {
+        "type": "paragraph",
+        "text": "Erforderliche Einwilligungen holen wir gesondert ein. Die Annahme dieser AGB ersetzt weder eine Newsletter-Anmeldung noch eine Zustimmung zu freiwilligen Analysediensten. Vertragsbezogene Mitteilungen versenden wir an die von Ihnen angegebene E-Mail-Adresse."
+      },
+      {
+        "type": "heading",
+        "text": "Änderungen und salvatorische Klausel"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wir können diese AGB für künftige Registrierungen und Bestellungen anpassen. Für bereits abgeschlossene Käufe bleibt die bei Vertragsabschluss einbezogene Fassung massgebend. Über wesentliche Änderungen eines laufenden Nutzungsverhältnisses informieren wir mit angemessener Frist. Soweit Ihre Zustimmung erforderlich ist, werden die Änderungen erst mit dieser wirksam."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sollte eine Bestimmung dieser AGB ganz oder teilweise unwirksam oder undurchsetzbar sein, bleibt die Gültigkeit der übrigen Bestimmungen unberührt. An die Stelle der unwirksamen Bestimmung treten die anwendbaren gesetzlichen Regeln."
+      },
+      {
+        "type": "heading",
+        "text": "Anwendbares Recht und Gerichtsstand"
+      },
+      {
+        "type": "paragraph",
+        "text": "Es gilt materielles schweizerisches Recht unter Ausschluss des UN-Kaufrechts (CISG). Zwingende konsumentenschutzrechtliche Bestimmungen bleiben vorbehalten. Für Streitigkeiten mit Konsument:innen gelten die zwingenden gesetzlichen Gerichtsstände. Für alle übrigen Streitigkeiten sind die Gerichte an unserem Sitz beziehungsweise Wohnsitz zuständig."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cook&Eat®, November 2026"
+      }
+    ]
+  }
+}
